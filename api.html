@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Developer API &amp; Liquidity Routing | Creation (International) Media Limited</title>
+  <meta name="description" content="Enterprise order routing API, custom charting API, and automated trading software webhook documentation. B2B liquidity solutions connectivity via FIX protocol and WebSocket streaming." />
+  <meta name="keywords" content="liquidity routing API, enterprise order routing, custom charting API, financial charting software, b2b trading charts, automated trading software, b2b liquidity solutions" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-deep:      #060810;
+      --bg-mid:       #0b0e1a;
+      --bg-card:      #0f1422;
+      --bg-code:      #080b14;
+      --bg-sidebar:   #090c18;
+      --border:       rgba(255,255,255,0.065);
+      --border-glow:  rgba(0,210,180,0.22);
+      --teal:         #00d2b4;
+      --teal-dim:     rgba(0,210,180,0.08);
+      --teal-code:    #4ec9b0;
+      --gold:         #c8a84b;
+      --orange:       #ce9178;
+      --blue-code:    #569cd6;
+      --green-code:   #6a9955;
+      --yellow-code:  #dcdcaa;
+      --purple-code:  #c586c0;
+      --string-code:  #ce9178;
+      --num-code:     #b5cea8;
+      --text-primary: #e8eaf0;
+      --text-muted:   #7a8399;
+      --text-dim:     #454e64;
+      --mono:         'JetBrains Mono', monospace;
+      --sans:         'DM Sans', sans-serif;
+      --display:      'Chakra Petch', sans-serif;
+      --sidebar-w:    260px;
+      --content-max:  820px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* subtle dot grid */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(0,210,180,0.09) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      height: 60px;
+      background: rgba(6,8,16,0.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+
+    .nav-logo-mark { width: 30px; height: 30px; flex-shrink: 0; }
+    .nav-logo-mark svg { width: 100%; height: 100%; }
+
+    .nav-logo-text {
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .nav-logo-text span {
+      display: block;
+      font-weight: 300;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--display);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--teal); }
+    .nav-links a.active { color: var(--teal); }
+
+    /* ── LAYOUT ── */
+    .docs-layout {
+      display: flex;
+      min-height: 100vh;
+      padding-top: 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+      z-index: 50;
+    }
+
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-track { background: transparent; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--border); }
+
+    .sidebar-header {
+      padding: 24px 20px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-label {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    .sidebar-version {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+    }
+
+    .version-dot {
+      width: 5px; height: 5px;
+      background: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 5px #22c55e;
+    }
+
+    .sidebar-nav { padding: 16px 0; }
+
+    .sidebar-group { margin-bottom: 4px; }
+
+    .sidebar-group-title {
+      padding: 8px 20px;
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 20px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      transition: color 0.15s, background 0.15s, border-color 0.15s;
+    }
+
+    .sidebar-link:hover {
+      color: var(--text-primary);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .sidebar-link.active {
+      color: var(--teal);
+      border-left-color: var(--teal);
+      background: var(--teal-dim);
+    }
+
+    .sidebar-link-dot {
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--text-dim);
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+
+    .sidebar-link.active .sidebar-link-dot { background: var(--teal); }
+
+    .sidebar-sandbox {
+      margin: 16px;
+      padding: 16px;
+      background: var(--teal-dim);
+      border: 1px solid var(--border-glow);
+    }
+
+    .sandbox-label {
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    .sandbox-desc {
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .sandbox-btn {
+      display: block;
+      text-align: center;
+      font-family: var(--display);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--bg-deep);
+      background: var(--teal);
+      padding: 9px 16px;
+      transition: background 0.2s;
+    }
+
+    .sandbox-btn:hover { background: #00ffe8; }
+
+    /* ── CONTENT AREA ── */
+    .docs-content {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* page hero */
+    .docs-hero {
+      padding: 64px 64px 48px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(0,210,180,0.03) 0%, transparent 60%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .docs-hero::after {
+      content: 'API';
+      position: absolute;
+      right: 48px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--display);
+      font-size: 140px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.02);
+      letter-spacing: -0.04em;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.1s forwards;
+    }
+
+    .hero-eyebrow-pill {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--teal);
+      border: 1px solid var(--border-glow);
+      padding: 3px 10px;
+      background: var(--teal-dim);
+    }
+
+    .hero-eyebrow-sep { width: 1px; height: 14px; background: var(--border); }
+
+    .hero-eyebrow-ver {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      color: var(--text-dim);
+    }
+
+    .docs-hero h1 {
+      font-family: var(--display);
+      font-size: clamp(28px, 4vw, 52px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      max-width: 640px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.22s forwards;
+    }
+
+    .docs-hero h1 em { font-style: normal; color: var(--teal); }
+
+    .docs-hero-desc {
+      margin-top: 18px;
+      max-width: 560px;
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.34s forwards;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      gap: 32px;
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      opacity: 0;
+      animation: fadeUp 0.7s 0.46s forwards;
+    }
+
+    .hero-meta-item {}
+
+    .hmi-key {
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .hmi-val {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .hmi-val .hl { color: var(--teal); }
+
+    /* ── DOC SECTIONS ── */
+    .docs-body {
+      padding: 0 64px 80px;
+    }
+
+    .doc-section {
+      padding-top: 72px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 64px;
+    }
+
+    .doc-section:last-of-type { border-bottom: none; }
+
+    .section-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+    }
+
+    .sec-slash { color: var(--text-dim); font-family: var(--mono); font-size: 9px; }
+
+    .sec-tag {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    .doc-section h2 {
+      font-family: var(--display);
+      font-size: clamp(20px, 2.5vw, 30px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+
+    .doc-section p {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.85;
+      margin-bottom: 16px;
+      max-width: var(--content-max);
+    }
+
+    .doc-section p code {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--teal-code);
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 2px;
+    }
+
+    /* two-col: prose + code panel */
+    .section-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+      margin-top: 32px;
+    }
+
+    .section-cols-wide {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      gap: 40px;
+      align-items: start;
+      margin-top: 32px;
+    }
+
+    .col-prose {}
+
+    .col-prose h3 {
+      font-family: var(--display);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      margin-top: 28px;
+    }
+
+    .col-prose h3:first-child { margin-top: 0; }
+
+    .col-prose p {
+      font-size: 13px;
+      margin-bottom: 12px;
+      max-width: none;
+    }
+
+    .col-prose ul {
+      list-style: none;
+      margin: 0 0 16px;
+    }
+
+    .col-prose ul li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      line-height: 1.7;
+    }
+
+    .col-prose ul li::before {
+      content: '';
+      flex-shrink: 0;
+      margin-top: 10px;
+      width: 12px;
+      height: 1px;
+      background: var(--teal);
+    }
+
+    /* ── CODE BLOCK ── */
+    .code-block {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: rgba(255,255,255,0.025);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .code-lang {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .code-lang-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    .copy-btn {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      background: none;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .copy-btn:hover { color: var(--teal); border-color: var(--border-glow); }
+    .copy-btn.copied { color: #22c55e; border-color: rgba(34,197,94,0.3); }
+
+    .code-body {
+      padding: 20px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    .code-body::-webkit-scrollbar { height: 4px; }
+    .code-body::-webkit-scrollbar-track { background: transparent; }
+    .code-body::-webkit-scrollbar-thumb { background: var(--border); }
+
+    pre {
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.75;
+      color: #d4d4d4;
+      white-space: pre;
+      margin: 0;
+    }
+
+    /* syntax token colors */
+    .t-key    { color: var(--blue-code); }
+    .t-str    { color: var(--string-code); }
+    .t-num    { color: var(--num-code); }
+    .t-bool   { color: var(--blue-code); }
+    .t-null   { color: var(--blue-code); }
+    .t-cmt    { color: var(--green-code); font-style: italic; }
+    .t-prop   { color: var(--yellow-code); }
+    .t-punc   { color: #808080; }
+    .t-method { color: var(--teal-code); }
+    .t-url    { color: var(--string-code); }
+    .t-hdr    { color: var(--purple-code); }
+    .t-val    { color: var(--orange); }
+
+    /* line numbers gutter */
+    .code-lines {
+      display: flex;
+    }
+
+    .line-nums {
+      flex-shrink: 0;
+      padding-right: 16px;
+      border-right: 1px solid var(--border);
+      margin-right: 16px;
+      user-select: none;
+    }
+
+    .line-nums span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.75;
+      color: var(--text-dim);
+      text-align: right;
+    }
+
+    /* ── AUTH SECTION ── */
+    .auth-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 24px 28px;
+      margin: 24px 0;
+      max-width: var(--content-max);
+    }
+
+    .auth-block-title {
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .auth-code-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+
+    .auth-code-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--purple-code);
+      flex-shrink: 0;
+    }
+
+    .auth-code-sep { color: var(--text-dim); font-family: var(--mono); font-size: 10px; }
+
+    .auth-code-value {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--orange);
+      letter-spacing: 0.04em;
+    }
+
+    .auth-note {
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--text-dim);
+      font-family: var(--mono);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── RATE LIMITS TABLE ── */
+    .rate-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+      max-width: var(--content-max);
+    }
+
+    .rate-table th {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      text-align: left;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    .rate-table td {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rate-table tr:last-child td { border-bottom: none; }
+    .rate-table tr:hover td { background: rgba(255,255,255,0.015); }
+
+    .rate-table td.endpoint-col { color: var(--teal-code); }
+    .rate-table td.limit-col { color: var(--num-code); }
+
+    .method-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 2px;
+      font-weight: 500;
+    }
+
+    .method-post { background: rgba(0,210,180,0.12); color: var(--teal); }
+    .method-get  { background: rgba(86,156,214,0.12); color: var(--blue-code); }
+    .method-ws   { background: rgba(197,134,192,0.12); color: var(--purple-code); }
+
+    /* ── SANDBOX CTA ── */
+    .sandbox-cta-block {
+      margin-top: 48px;
+      padding: 36px 40px;
+      background: var(--teal-dim);
+      border: 1px solid var(--border-glow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      max-width: var(--content-max);
+    }
+
+    .scb-left {}
+
+    .scb-label {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    .scb-title {
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .scb-desc {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--text-muted);
+      margin-top: 8px;
+      line-height: 1.7;
+    }
+
+    .btn-sandbox {
+      flex-shrink: 0;
+      font-family: var(--display);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--bg-deep);
+      background: var(--teal);
+      padding: 14px 28px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-sandbox:hover {
+      background: #00ffe8;
+      box-shadow: 0 0 28px rgba(0,210,180,0.3);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg-sidebar);
+      border-top: 1px solid var(--border);
+      padding: 52px 64px 36px;
+      margin-left: var(--sidebar-w);
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-inner {
+      max-width: 900px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 52px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-logo-text {
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .footer-compliance {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+      line-height: 1.9;
+      margin-top: 10px;
+    }
+
+    .footer-col h4 {
+      font-family: var(--display);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 9px; }
+
+    .footer-col ul li a {
+      font-size: 12px;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+      font-weight: 300;
+    }
+
+    .footer-col ul li a:hover { color: var(--teal); }
+
+    .footer-contact p {
+      font-size: 12px;
+      color: var(--text-dim);
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    .footer-contact a { color: var(--teal); text-decoration: none; }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+    }
+
+    .footer-legal { display: flex; gap: 20px; }
+
+    .footer-legal a {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-legal a:hover { color: var(--teal); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark">
+        <svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="32" height="32" stroke="rgba(0,210,180,0.4)" stroke-width="1"/>
+          <path d="M7 27 L17 7 L27 27" stroke="#00d2b4" stroke-width="1.5" fill="none"/>
+          <path d="M10 22 L24 22" stroke="#c8a84b" stroke-width="1" opacity="0.7"/>
+          <circle cx="17" cy="7" r="2" fill="#00d2b4"/>
+        </svg>
+      </div>
+      <div class="nav-logo-text">
+        Creation Media
+        <span>International Limited</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="platform.html">Platform</a></li>
+      <li><a href="api.html" class="active">API Documentation</a></li>
+      <li><a href="company.html">Company</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="docs-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-label">API Reference</div>
+        <div class="sidebar-version">
+          <div class="version-dot"></div>
+          v2.4.1 &mdash; Stable
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Documentation sections">
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Getting Started</div>
+          <a href="#authentication" class="sidebar-link">
+            <div class="sidebar-link-dot"></div>
+            Authentication
+          </a>
+          <a href="#rate-limits" class="sidebar-link">
+            <div class="sidebar-link-dot"></div>
+            Rate Limits
+          </a>
+        </div>
+
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Endpoints</div>
+          <a href="#liquidity-routing" class="sidebar-link active">
+            <div class="sidebar-link-dot"></div>
+            Liquidity Routing API
+          </a>
+          <a href="#charting-api" class="sidebar-link">
+            <div class="sidebar-link-dot"></div>
+            Custom Charting API
+          </a>
+          <a href="#webhooks" class="sidebar-link">
+            <div class="sidebar-link-dot"></div>
+            Webhooks &amp; Automation
+          </a>
+        </div>
+
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Reference</div>
+          <a href="#error-codes" class="sidebar-link">
+            <div class="sidebar-link-dot"></div>
+            Error Codes
+          </a>
+          <a href="#environments" class="sidebar-link">
+            <div class="sidebar-link-dot"></div>
+            Environments
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-sandbox">
+        <div class="sandbox-label">Sandbox Access</div>
+        <div class="sandbox-desc">Test API connectivity in our isolated staging environment before production deployment.</div>
+        <a href="contact.html" class="sandbox-btn">Request Sandbox Access</a>
+      </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="docs-content">
+
+      <!-- HERO -->
+      <div class="docs-hero">
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-pill">Enterprise API</span>
+          <div class="hero-eyebrow-sep"></div>
+          <span class="hero-eyebrow-ver">REST + WebSocket + FIX 4.4/5.0</span>
+        </div>
+        <h1>Enterprise Order<br><em>Routing API</em></h1>
+        <p class="docs-hero-desc">
+          Developer reference for connecting custom matching engines and corporate brokerage infrastructure to our liquidity routing API, custom charting API, and automated trading software webhook system. Delivered exclusively to registered corporate entities.
+        </p>
+        <div class="hero-meta-row">
+          <div class="hero-meta-item">
+            <div class="hmi-key">Base URL</div>
+            <div class="hmi-val"><span class="hl">https://</span>api.c-m.hk/v2</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="hmi-key">Protocols</div>
+            <div class="hmi-val">REST &middot; WebSocket &middot; FIX</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="hmi-key">Auth</div>
+            <div class="hmi-val">API Key (header)</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="hmi-key">Format</div>
+            <div class="hmi-val">JSON / FIX 4.4</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="docs-body">
+
+        <!-- AUTHENTICATION -->
+        <section class="doc-section" id="authentication">
+          <div class="section-eyebrow">
+            <span class="sec-num">00</span>
+            <span class="sec-slash">/</span>
+            <span class="sec-tag">Auth</span>
+          </div>
+          <h2>Authentication</h2>
+          <p>All API requests must include your corporate API key in the request header. Keys are issued to verified corporate entities only and are scoped per environment (sandbox and production). Rotate credentials via the client portal; never embed keys in client-side code.</p>
+
+          <div class="auth-block reveal">
+            <div class="auth-block-title">Required Header</div>
+            <div class="auth-code-line">
+              <span class="auth-code-label">X-CM-API-Key</span>
+              <span class="auth-code-sep">:</span>
+              <span class="auth-code-value">cm_live_&lt;your_corporate_key_here&gt;</span>
+            </div>
+            <div class="auth-note">// Sandbox keys are prefixed cm_test_ &mdash; production keys cm_live_</div>
+          </div>
+        </section>
+
+        <!-- RATE LIMITS -->
+        <section class="doc-section" id="rate-limits">
+          <div class="section-eyebrow">
+            <span class="sec-num">01</span>
+            <span class="sec-slash">/</span>
+            <span class="sec-tag">Limits</span>
+          </div>
+          <h2>Rate Limits</h2>
+          <p>Rate limits are applied per corporate entity at the API gateway level. WebSocket streaming connections are not subject to per-request limits but are governed by message throughput quotas defined in your service agreement. Exceeding limits returns <code>429 Too Many Requests</code> with a <code>Retry-After</code> header.</p>
+
+          <table class="rate-table reveal">
+            <thead>
+              <tr>
+                <th>Endpoint Group</th>
+                <th>Method</th>
+                <th>Limit</th>
+                <th>Window</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="endpoint-col">/v2/order/route</td>
+                <td><span class="method-badge method-post">POST</span></td>
+                <td class="limit-col">1,000 req</td>
+                <td>per second</td>
+              </tr>
+              <tr>
+                <td class="endpoint-col">/v2/chart/ohlcv</td>
+                <td><span class="method-badge method-get">GET</span></td>
+                <td class="limit-col">500 req</td>
+                <td>per minute</td>
+              </tr>
+              <tr>
+                <td class="endpoint-col">/v2/stream/tick</td>
+                <td><span class="method-badge method-ws">WS</span></td>
+                <td class="limit-col">Unlimited req</td>
+                <td>throughput SLA</td>
+              </tr>
+              <tr>
+                <td class="endpoint-col">/v2/webhook/register</td>
+                <td><span class="method-badge method-post">POST</span></td>
+                <td class="limit-col">100 req</td>
+                <td>per hour</td>
+              </tr>
+              <tr>
+                <td class="endpoint-col">/v2/account/*</td>
+                <td><span class="method-badge method-get">GET</span></td>
+                <td class="limit-col">300 req</td>
+                <td>per minute</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- SECTION 1: LIQUIDITY ROUTING -->
+        <section class="doc-section" id="liquidity-routing">
+          <div class="section-eyebrow">
+            <span class="sec-num">02</span>
+            <span class="sec-slash">/</span>
+            <span class="sec-tag">Liquidity Routing API</span>
+          </div>
+          <h2>Liquidity Routing API</h2>
+          <p>
+            The liquidity routing API provides enterprise order routing connectivity between your custom matching engine and our b2b liquidity solutions network. All order flow is processed through our FIX 4.4 and FIX 5.0 compatible gateway, with parallel WebSocket streaming available for real-time execution acknowledgements and fill updates.
+          </p>
+
+          <div class="section-cols-wide reveal">
+            <div class="col-prose">
+              <h3>Overview</h3>
+              <p>
+                Submit orders to <code>/v2/order/route</code> via POST. The routing engine resolves the optimal liquidity tier based on instrument, size, and current provider availability. Response includes execution acknowledgement and partial fill data where applicable.
+              </p>
+              <h3>Routing Tiers</h3>
+              <ul>
+                <li>Tier 1 — Primary institutional LP pool, tightest spreads, highest fill probability</li>
+                <li>Tier 2 — Secondary aggregated pool, fallback on Tier 1 reject</li>
+                <li>Tier 3 — Last-look providers, used for large block orders only</li>
+              </ul>
+              <h3>FIX Protocol</h3>
+              <p>FIX 4.4 and FIX 5.0 sessions are provisioned per corporate client with dedicated session IDs, heartbeat configuration, and sequence number management. Contact enterprise sales to provision a FIX session.</p>
+              <h3>WebSocket Stream</h3>
+              <p>Connect to <code>wss://stream.c-m.hk/v2/executions</code> to receive real-time execution events on your corporate API key. Events are pushed on fill, partial fill, reject, and cancel.</p>
+            </div>
+
+            <div class="col-code">
+              <div class="code-block">
+                <div class="code-header">
+                  <div class="code-lang">
+                    <div class="code-lang-dot"></div>
+                    POST /v2/order/route &mdash; Request
+                  </div>
+                  <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <div class="code-body">
+                  <div class="code-lines">
+                    <div class="line-nums">
+                      <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                      <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+                    </div>
+<pre><span class="t-punc">{</span>
+  <span class="t-prop">"order_id"</span><span class="t-punc">:</span>         <span class="t-str">"ORD-20240815-00421"</span><span class="t-punc">,</span>
+  <span class="t-prop">"symbol"</span><span class="t-punc">:</span>           <span class="t-str">"EURUSD"</span><span class="t-punc">,</span>
+  <span class="t-prop">"side"</span><span class="t-punc">:</span>             <span class="t-str">"BUY"</span><span class="t-punc">,</span>
+  <span class="t-prop">"quantity"</span><span class="t-punc">:</span>         <span class="t-num">5000000</span><span class="t-punc">,</span>
+  <span class="t-prop">"order_type"</span><span class="t-punc">:</span>       <span class="t-str">"MARKET"</span><span class="t-punc">,</span>
+  <span class="t-prop">"routing_tier"</span><span class="t-punc">:</span>     <span class="t-str">"TIER_1"</span><span class="t-punc">,</span>
+  <span class="t-prop">"account_id"</span><span class="t-punc">:</span>       <span class="t-str">"CORP-ENT-0042"</span><span class="t-punc">,</span>
+  <span class="t-prop">"timestamp_utc"</span><span class="t-punc">:</span>    <span class="t-str">"2024-08-15T09:31:04.882Z"</span>
+<span class="t-punc">}</span></pre>
+                  </div>
+                </div>
+              </div>
+
+              <div class="code-block" style="margin-top:12px;">
+                <div class="code-header">
+                  <div class="code-lang">
+                    <div class="code-lang-dot" style="background:#22c55e;"></div>
+                    200 OK &mdash; Response
+                  </div>
+                  <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <div class="code-body">
+                  <div class="code-lines">
+                    <div class="line-nums">
+                      <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                      <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+                      <span>11</span><span>12</span><span>13</span>
+                    </div>
+<pre><span class="t-punc">{</span>
+  <span class="t-prop">"order_id"</span><span class="t-punc">:</span>            <span class="t-str">"ORD-20240815-00421"</span><span class="t-punc">,</span>
+  <span class="t-prop">"status"</span><span class="t-punc">:</span>              <span class="t-str">"FILLED"</span><span class="t-punc">,</span>
+  <span class="t-prop">"fill_price"</span><span class="t-punc">:</span>          <span class="t-num">1.08423</span><span class="t-punc">,</span>
+  <span class="t-prop">"fill_quantity"</span><span class="t-punc">:</span>       <span class="t-num">5000000</span><span class="t-punc">,</span>
+  <span class="t-prop">"liquidity_provider"</span><span class="t-punc">:</span>  <span class="t-str">"LP-TIER1-03"</span><span class="t-punc">,</span>
+  <span class="t-prop">"routing_tier"</span><span class="t-punc">:</span>        <span class="t-str">"TIER_1"</span><span class="t-punc">,</span>
+  <span class="t-prop">"execution_latency_ms"</span><span class="t-punc">:</span> <span class="t-num">0.31</span><span class="t-punc">,</span>
+  <span class="t-prop">"slippage_pips"</span><span class="t-punc">:</span>       <span class="t-num">0.0</span><span class="t-punc">,</span>
+  <span class="t-prop">"timestamp_fill_utc"</span><span class="t-punc">:</span>  <span class="t-str">"2024-08-15T09:31:04.913Z"</span><span class="t-punc">,</span>
+  <span class="t-prop">"account_id"</span><span class="t-punc">:</span>          <span class="t-str">"CORP-ENT-0042"</span>
+<span class="t-punc">}</span></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: CHARTING API -->
+        <section class="doc-section" id="charting-api">
+          <div class="section-eyebrow">
+            <span class="sec-num">03</span>
+            <span class="sec-slash">/</span>
+            <span class="sec-tag">Custom Charting API</span>
+          </div>
+          <h2>Custom Charting API</h2>
+          <p>
+            The custom charting API provides integration endpoints for financial charting software and b2b trading charts embedded within white label platform builds. OHLCV data endpoints deliver historical and streaming candle data across all supported instruments and timeframes, with indicator overlay support for common technical studies.
+          </p>
+
+          <div class="section-cols-wide reveal">
+            <div class="col-prose">
+              <h3>Data Endpoints</h3>
+              <p>
+                Request historical OHLCV data via <code>/v2/chart/ohlcv</code>. Supports tick, M1 through MN timeframes. Timestamp parameters accept Unix epoch (milliseconds) or ISO 8601.
+              </p>
+              <h3>Tick Streaming</h3>
+              <p>
+                Subscribe to live tick data for b2b trading charts via the WebSocket endpoint <code>wss://stream.c-m.hk/v2/ticks</code>. Send a JSON subscription frame with <code>symbol</code> and <code>depth</code> fields on connect.
+              </p>
+              <h3>Indicator Overlays</h3>
+              <p>Request server-side computed indicators by passing <code>include_indicators</code> in the OHLCV request body. Supported: SMA, EMA, RSI, MACD, Bollinger Bands, ATR, VWAP.</p>
+              <h3>Multi-Timeframe</h3>
+              <p>Batch requests across multiple timeframes in a single call using the <code>timeframes</code> array field. Response returns a keyed object per timeframe.</p>
+            </div>
+
+            <div class="col-code">
+              <div class="code-block">
+                <div class="code-header">
+                  <div class="code-lang">
+                    <div class="code-lang-dot" style="background:var(--blue-code);"></div>
+                    GET /v2/chart/ohlcv &mdash; Request
+                  </div>
+                  <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <div class="code-body">
+                  <div class="code-lines">
+                    <div class="line-nums">
+                      <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                      <span>6</span><span>7</span><span>8</span><span>9</span>
+                    </div>
+<pre><span class="t-punc">{</span>
+  <span class="t-prop">"symbol"</span><span class="t-punc">:</span>             <span class="t-str">"XAUUSD"</span><span class="t-punc">,</span>
+  <span class="t-prop">"timeframe"</span><span class="t-punc">:</span>          <span class="t-str">"H1"</span><span class="t-punc">,</span>
+  <span class="t-prop">"from_timestamp"</span><span class="t-punc">:</span>     <span class="t-num">1723680000000</span><span class="t-punc">,</span>
+  <span class="t-prop">"to_timestamp"</span><span class="t-punc">:</span>       <span class="t-num">1723766400000</span><span class="t-punc">,</span>
+  <span class="t-prop">"include_indicators"</span><span class="t-punc">:</span> <span class="t-punc">[</span><span class="t-str">"EMA_20"</span><span class="t-punc">,</span> <span class="t-str">"RSI_14"</span><span class="t-punc">,</span> <span class="t-str">"ATR_14"</span><span class="t-punc">]</span><span class="t-punc">,</span>
+  <span class="t-prop">"price_type"</span><span class="t-punc">:</span>         <span class="t-str">"BID"</span><span class="t-punc">,</span>
+  <span class="t-prop">"account_id"</span><span class="t-punc">:</span>         <span class="t-str">"CORP-ENT-0042"</span>
+<span class="t-punc">}</span></pre>
+                  </div>
+                </div>
+              </div>
+
+              <div class="code-block" style="margin-top:12px;">
+                <div class="code-header">
+                  <div class="code-lang">
+                    <div class="code-lang-dot" style="background:#22c55e;"></div>
+                    200 OK &mdash; Response (truncated)
+                  </div>
+                  <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <div class="code-body">
+                  <div class="code-lines">
+                    <div class="line-nums">
+                      <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                      <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+                      <span>11</span><span>12</span><span>13</span><span>14</span><span>15</span>
+                      <span>16</span><span>17</span><span>18</span><span>19</span><span>20</span>
+                    </div>
+<pre><span class="t-punc">{</span>
+  <span class="t-prop">"symbol"</span><span class="t-punc">:</span>     <span class="t-str">"XAUUSD"</span><span class="t-punc">,</span>
+  <span class="t-prop">"timeframe"</span><span class="t-punc">:</span>  <span class="t-str">"H1"</span><span class="t-punc">,</span>
+  <span class="t-prop">"candle_count"</span><span class="t-punc">:</span> <span class="t-num">24</span><span class="t-punc">,</span>
+  <span class="t-prop">"candles"</span><span class="t-punc">:</span> <span class="t-punc">[</span>
+    <span class="t-punc">{</span>
+      <span class="t-prop">"t"</span><span class="t-punc">:</span>     <span class="t-num">1723680000000</span><span class="t-punc">,</span>
+      <span class="t-prop">"open"</span><span class="t-punc">:</span>  <span class="t-num">2490.12</span><span class="t-punc">,</span>
+      <span class="t-prop">"high"</span><span class="t-punc">:</span>  <span class="t-num">2497.88</span><span class="t-punc">,</span>
+      <span class="t-prop">"low"</span><span class="t-punc">:</span>   <span class="t-num">2487.44</span><span class="t-punc">,</span>
+      <span class="t-prop">"close"</span><span class="t-punc">:</span> <span class="t-num">2494.60</span><span class="t-punc">,</span>
+      <span class="t-prop">"volume"</span><span class="t-punc">:</span> <span class="t-num">18420</span><span class="t-punc">,</span>
+      <span class="t-prop">"ema_20"</span><span class="t-punc">:</span> <span class="t-num">2489.33</span><span class="t-punc">,</span>
+      <span class="t-prop">"rsi_14"</span><span class="t-punc">:</span> <span class="t-num">61.4</span><span class="t-punc">,</span>
+      <span class="t-prop">"atr_14"</span><span class="t-punc">:</span> <span class="t-num">8.21</span>
+    <span class="t-punc">}</span>
+  <span class="t-punc">]</span><span class="t-punc">,</span>
+  <span class="t-cmt">  // ... remaining candles truncated</span>
+<span class="t-punc">}</span></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: WEBHOOKS -->
+        <section class="doc-section" id="webhooks">
+          <div class="section-eyebrow">
+            <span class="sec-num">04</span>
+            <span class="sec-slash">/</span>
+            <span class="sec-tag">Webhooks &amp; Automated Trading Software</span>
+          </div>
+          <h2>Automated Systems and Webhooks</h2>
+          <p>
+            Our webhook system delivers real-time execution event notifications to your automated trading software infrastructure. Register endpoint URLs via <code>/v2/webhook/register</code> and subscribe to event types covering order fills, rejects, margin calls, and system alerts. All webhook payloads are signed with HMAC-SHA256 using your corporate secret key.
+          </p>
+          <p>
+            Webhooks support configurable retry logic with exponential backoff across up to five delivery attempts. Failed deliveries are logged in the client portal with full payload inspection. Event types can be filtered at registration time to reduce noise in high-throughput deployments.
+          </p>
+
+          <div class="section-cols-wide reveal">
+            <div class="col-prose">
+              <h3>Event Types</h3>
+              <ul>
+                <li><code>order.filled</code> — Full or partial fill confirmed</li>
+                <li><code>order.rejected</code> — Order rejected by LP or risk engine</li>
+                <li><code>order.cancelled</code> — Client-initiated or system cancel</li>
+                <li><code>margin.call</code> — Account margin threshold breached</li>
+                <li><code>margin.liquidation</code> — Forced liquidation executed</li>
+                <li><code>system.alert</code> — Infrastructure or connectivity event</li>
+              </ul>
+              <h3>Retry Logic</h3>
+              <p>Failed deliveries are retried at 5s, 30s, 2m, 10m, and 30m intervals. After five failures the event is marked <code>DELIVERY_FAILED</code> and queued for manual replay.</p>
+              <h3>Signature Verification</h3>
+              <p>Verify the <code>X-CM-Signature</code> header against <code>HMAC-SHA256(secret, raw_body)</code>. Reject payloads where signatures do not match.</p>
+              <h3>Idempotency</h3>
+              <p>Each payload includes a unique <code>event_id</code>. Store processed IDs to deduplicate retried deliveries safely.</p>
+            </div>
+
+            <div class="col-code">
+              <div class="code-block">
+                <div class="code-header">
+                  <div class="code-lang">
+                    <div class="code-lang-dot" style="background:var(--purple-code);"></div>
+                    Webhook Payload &mdash; order.filled
+                  </div>
+                  <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <div class="code-body">
+                  <div class="code-lines">
+                    <div class="line-nums">
+                      <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                      <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+                      <span>11</span><span>12</span><span>13</span><span>14</span><span>15</span>
+                      <span>16</span><span>17</span><span>18</span><span>19</span>
+                    </div>
+<pre><span class="t-punc">{</span>
+  <span class="t-prop">"event_id"</span><span class="t-punc">:</span>         <span class="t-str">"evt_8f3a91c4d02e"</span><span class="t-punc">,</span>
+  <span class="t-prop">"event_type"</span><span class="t-punc">:</span>       <span class="t-str">"order.filled"</span><span class="t-punc">,</span>
+  <span class="t-prop">"timestamp_utc"</span><span class="t-punc">:</span>    <span class="t-str">"2024-08-15T09:31:04.913Z"</span><span class="t-punc">,</span>
+  <span class="t-prop">"account_id"</span><span class="t-punc">:</span>       <span class="t-str">"CORP-ENT-0042"</span><span class="t-punc">,</span>
+  <span class="t-prop">"order_id"</span><span class="t-punc">:</span>         <span class="t-str">"ORD-20240815-00421"</span><span class="t-punc">,</span>
+  <span class="t-prop">"symbol"</span><span class="t-punc">:</span>           <span class="t-str">"EURUSD"</span><span class="t-punc">,</span>
+  <span class="t-prop">"side"</span><span class="t-punc">:</span>             <span class="t-str">"BUY"</span><span class="t-punc">,</span>
+  <span class="t-prop">"execution_status"</span><span class="t-punc">:</span> <span class="t-str">"FILLED"</span><span class="t-punc">,</span>
+  <span class="t-prop">"fill_price"</span><span class="t-punc">:</span>       <span class="t-num">1.08423</span><span class="t-punc">,</span>
+  <span class="t-prop">"fill_quantity"</span><span class="t-punc">:</span>    <span class="t-num">5000000</span><span class="t-punc">,</span>
+  <span class="t-prop">"latency_ms"</span><span class="t-punc">:</span>       <span class="t-num">0.31</span><span class="t-punc">,</span>
+  <span class="t-prop">"routing_tier"</span><span class="t-punc">:</span>     <span class="t-str">"TIER_1"</span><span class="t-punc">,</span>
+  <span class="t-prop">"delivery_attempt"</span><span class="t-punc">:</span> <span class="t-num">1</span><span class="t-punc">,</span>
+  <span class="t-prop">"signature_header"</span><span class="t-punc">:</span> <span class="t-str">"X-CM-Signature"</span><span class="t-punc">,</span>
+  <span class="t-prop">"idempotent"</span><span class="t-punc">:</span>       <span class="t-bool">true</span>
+<span class="t-punc">}</span></pre>
+                  </div>
+                </div>
+              </div>
+
+              <div class="code-block" style="margin-top:12px;">
+                <div class="code-header">
+                  <div class="code-lang">
+                    <div class="code-lang-dot" style="background:var(--orange);"></div>
+                    POST /v2/webhook/register
+                  </div>
+                  <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <div class="code-body">
+                  <div class="code-lines">
+                    <div class="line-nums">
+                      <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                      <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+                    </div>
+<pre><span class="t-punc">{</span>
+  <span class="t-prop">"url"</span><span class="t-punc">:</span>          <span class="t-str">"https://your-system.example.com/hooks/cm"</span><span class="t-punc">,</span>
+  <span class="t-prop">"events"</span><span class="t-punc">:</span> <span class="t-punc">[</span>
+    <span class="t-str">"order.filled"</span><span class="t-punc">,</span>
+    <span class="t-str">"order.rejected"</span><span class="t-punc">,</span>
+    <span class="t-str">"margin.call"</span>
+  <span class="t-punc">]</span><span class="t-punc">,</span>
+  <span class="t-prop">"secret"</span><span class="t-punc">:</span>       <span class="t-str">"whs_your_hmac_secret_here"</span><span class="t-punc">,</span>
+  <span class="t-prop">"account_id"</span><span class="t-punc">:</span>   <span class="t-str">"CORP-ENT-0042"</span>
+<span class="t-punc">}</span></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ENVIRONMENTS -->
+        <section class="doc-section" id="environments">
+          <div class="section-eyebrow">
+            <span class="sec-num">05</span>
+            <span class="sec-slash">/</span>
+            <span class="sec-tag">Environments</span>
+          </div>
+          <h2>Environments</h2>
+          <p>Two isolated environments are available. The sandbox environment provides full API parity with production but operates against simulated liquidity. Sandbox keys are prefixed <code>cm_test_</code> and do not incur execution charges. Production environments require completed corporate onboarding.</p>
+
+          <div class="auth-block reveal" style="margin-bottom:12px;">
+            <div class="auth-block-title">Sandbox</div>
+            <div class="auth-code-line">
+              <span class="auth-code-label">Base URL</span>
+              <span class="auth-code-sep">:</span>
+              <span class="auth-code-value">https://api-sandbox.c-m.hk/v2</span>
+            </div>
+            <div class="auth-note" style="margin-top:8px;">// Simulated liquidity &mdash; full API parity &mdash; no execution charges</div>
+          </div>
+
+          <div class="auth-block reveal">
+            <div class="auth-block-title">Production</div>
+            <div class="auth-code-line">
+              <span class="auth-code-label">Base URL</span>
+              <span class="auth-code-sep">:</span>
+              <span class="auth-code-value">https://api.c-m.hk/v2</span>
+            </div>
+            <div class="auth-note" style="margin-top:8px;">// Live liquidity &mdash; corporate onboarding required &mdash; SLA-backed</div>
+          </div>
+        </section>
+
+        <!-- SANDBOX CTA -->
+        <div class="sandbox-cta-block reveal">
+          <div class="scb-left">
+            <div class="scb-label">Ready to integrate?</div>
+            <div class="scb-title">Request Sandbox Access</div>
+            <p class="scb-desc">
+              Test the liquidity routing API, custom charting API, and webhook system against our full-parity sandbox environment. Available to registered corporate entities only.
+            </p>
+          </div>
+          <a href="contact.html" class="btn-sandbox">
+            Request Sandbox Access
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+      </div><!-- /docs-body -->
+    </main>
+  </div><!-- /docs-layout -->
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-logo-text">Creation (International) Media Limited</div>
+          <p style="font-size:12px;color:var(--text-dim);font-weight:300;line-height:1.7;">
+            Room 05, 5/F, Tower 1, Nanyang Centre<br>
+            75 Mody Road, Tsim Sha Tsui, Kowloon
+          </p>
+          <div class="footer-compliance">
+            We provide backend technology infrastructure and API routing for<br>
+            registered corporate entities. We do not provide financial advice,<br>
+            accept retail client funds, or operate as a licensed broker.
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="platform.html">Platform</a></li>
+            <li><a href="api.html">API Documentation</a></li>
+            <li><a href="company.html">Company</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-contact">
+          <h4>Contact</h4>
+          <p>
+            Enterprise inquiries only.<br><br>
+            <a href="mailto:enquiry@c-m.hk">enquiry@c-m.hk</a><br><br>
+            Corporate registration documentation<br>
+            required prior to onboarding.
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">&copy; 2025 Creation (International) Media Limited. All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => io.observe(el));
+
+    // Sidebar active link on scroll
+    const sections = document.querySelectorAll('.doc-section[id], [id="authentication"], [id="rate-limits"], [id="environments"]');
+    const sideLinks = document.querySelectorAll('.sidebar-link');
+
+    const sio = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          sideLinks.forEach(l => {
+            l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+
+    document.querySelectorAll('[id]').forEach(s => {
+      if ([...sideLinks].some(l => l.getAttribute('href') === '#' + s.id)) {
+        sio.observe(s);
+      }
+    });
+
+    // Copy buttons
+    function copyCode(btn) {
+      const pre = btn.closest('.code-block').querySelector('pre');
+      const text = pre.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>

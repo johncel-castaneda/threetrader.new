@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy | Creation (International) Media Limited</title>
+  <meta name="description" content="Privacy Policy for Creation (International) Media Limited. Information on data collected via contact form, cookies, and data request procedures." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Karla:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-deep:      #07090f;
+      --bg-mid:       #0d1120;
+      --bg-card:      #111827;
+      --border:       rgba(255,255,255,0.07);
+      --border-glow:  rgba(0,210,180,0.18);
+      --teal:         #00d2b4;
+      --teal-dim:     rgba(0,210,180,0.06);
+      --gold:         #c8a84b;
+      --text-primary: #eef0f5;
+      --text-muted:   #7a8399;
+      --text-dim:     #4a5268;
+      --mono:         'Share Tech Mono', monospace;
+      --display:      'Chakra Petch', sans-serif;
+      --sans:         'Karla', sans-serif;
+      --content-w:    720px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(0,210,180,0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 68px;
+      background: rgba(7,9,15,0.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-mark { width: 34px; height: 34px; flex-shrink: 0; }
+    .nav-logo-mark svg { width: 100%; height: 100%; }
+
+    .nav-logo-text {
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .nav-logo-text span {
+      display: block;
+      font-weight: 300;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--teal); }
+
+    /* ── LAYOUT ── */
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: 100vh;
+      padding-top: 68px;
+    }
+
+    /* ── SIDEBAR TOC ── */
+    .toc-sidebar {
+      position: sticky;
+      top: 68px;
+      height: calc(100vh - 68px);
+      overflow-y: auto;
+      scrollbar-width: none;
+      background: var(--bg-mid);
+      border-right: 1px solid var(--border);
+      padding: 40px 0 40px;
+    }
+
+    .toc-sidebar::-webkit-scrollbar { display: none; }
+
+    .toc-header {
+      padding: 0 24px 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .toc-label {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    .toc-date {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      margin-top: 6px;
+    }
+
+    .toc-nav { padding: 0 8px; }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--text-dim);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+      border-radius: 0;
+      line-height: 1.4;
+    }
+
+    .toc-link:hover {
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.025);
+    }
+
+    .toc-link.active {
+      color: var(--teal);
+      border-left-color: var(--teal);
+      background: var(--teal-dim);
+    }
+
+    .toc-num {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--text-dim);
+      flex-shrink: 0;
+      width: 18px;
+    }
+
+    .toc-link.active .toc-num { color: var(--teal); }
+
+    /* ── CONTENT ── */
+    .doc-content {
+      padding: 64px 9vw 100px;
+      max-width: calc(var(--content-w) + 18vw);
+    }
+
+    /* page title block */
+    .doc-title-block {
+      margin-bottom: 56px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+      opacity: 0;
+      animation: fadeUp 0.7s 0.1s forwards;
+    }
+
+    .doc-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .doc-eyebrow-chip {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--teal);
+      border: 1px solid var(--border-glow);
+      padding: 3px 10px;
+      background: var(--teal-dim);
+    }
+
+    .doc-eyebrow-sep { width: 1px; height: 14px; background: var(--border); }
+
+    .doc-eyebrow-ver {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+    }
+
+    .doc-title-block h1 {
+      font-family: var(--display);
+      font-size: clamp(26px, 4vw, 46px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .doc-title-block p {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.85;
+      max-width: var(--content-w);
+    }
+
+    .doc-meta-row {
+      display: flex;
+      gap: 32px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    .doc-meta-item {}
+
+    .dmi-key {
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .dmi-val {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* ── POLICY SECTIONS ── */
+    .policy-section {
+      margin-bottom: 60px;
+      scroll-margin-top: 88px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .policy-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-num-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .sec-num-badge {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--teal);
+      border: 1px solid var(--border-glow);
+      padding: 3px 8px;
+      background: var(--teal-dim);
+      flex-shrink: 0;
+    }
+
+    .sec-rule {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .policy-section h2 {
+      font-family: var(--display);
+      font-size: clamp(16px, 2vw, 22px);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .policy-section p {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.9;
+      margin-bottom: 14px;
+      max-width: var(--content-w);
+    }
+
+    .policy-section p:last-child { margin-bottom: 0; }
+
+    .policy-section ul {
+      list-style: none;
+      margin: 0 0 14px;
+      max-width: var(--content-w);
+    }
+
+    .policy-section ul li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      line-height: 1.8;
+    }
+
+    .policy-section ul li::before {
+      content: '';
+      flex-shrink: 0;
+      margin-top: 11px;
+      width: 14px;
+      height: 1px;
+      background: var(--teal);
+    }
+
+    /* inline code */
+    .policy-section code {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--teal);
+      background: var(--teal-dim);
+      border: 1px solid var(--border-glow);
+      padding: 1px 6px;
+    }
+
+    /* info box */
+    .info-box {
+      margin: 20px 0;
+      padding: 20px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      max-width: var(--content-w);
+    }
+
+    .info-box-label {
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    .info-box p {
+      font-size: 13px;
+      margin-bottom: 0;
+    }
+
+    /* data table */
+    .data-table {
+      width: 100%;
+      max-width: var(--content-w);
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 13px;
+    }
+
+    .data-table th {
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    .data-table td {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--text-muted);
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.7;
+    }
+
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr:hover td { background: rgba(255,255,255,0.015); }
+
+    .data-table td:first-child {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    /* contact block */
+    .contact-block {
+      margin-top: 24px;
+      padding: 24px 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      max-width: var(--content-w);
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .cb-icon {
+      flex-shrink: 0;
+      width: 36px; height: 36px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--teal);
+    }
+
+    .cb-body {}
+
+    .cb-label {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+
+    .cb-detail {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .cb-detail a {
+      color: var(--teal);
+      text-decoration: none;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      background: var(--bg-mid);
+      border-top: 1px solid var(--border);
+      padding: 60px 48px 40px;
+    }
+
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-logo-text {
+      font-family: var(--display);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .footer-compliance {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+      line-height: 1.85;
+      margin-top: 12px;
+    }
+
+    .footer-col h4 {
+      font-family: var(--display);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+
+    .footer-col ul li a {
+      font-size: 13px;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+      font-weight: 300;
+    }
+
+    .footer-col ul li a:hover { color: var(--teal); }
+
+    .footer-contact p {
+      font-size: 13px;
+      color: var(--text-dim);
+      font-weight: 300;
+      line-height: 1.75;
+    }
+
+    .footer-contact a { color: var(--teal); text-decoration: none; }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 28px;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+    }
+
+    .footer-legal { display: flex; gap: 24px; }
+
+    .footer-legal a {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-legal a:hover { color: var(--teal); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="safe.html" class="nav-logo">
+      <div class="nav-logo-mark">
+        <svg viewBox="0 0 34 34" fill="none">
+          <rect x="1" y="1" width="32" height="32" stroke="rgba(0,210,180,0.4)" stroke-width="1"/>
+          <path d="M7 27 L17 7 L27 27" stroke="#00d2b4" stroke-width="1.5" fill="none"/>
+          <path d="M10 22 L24 22" stroke="#c8a84b" stroke-width="1" opacity="0.7"/>
+          <circle cx="17" cy="7" r="2" fill="#00d2b4"/>
+        </svg>
+      </div>
+      <div class="nav-logo-text">
+        Creation Media
+        <span>International Limited</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="platform.html">Platform</a></li>
+      <li><a href="api.html">API Documentation</a></li>
+      <li><a href="company.html">Company</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrap">
+
+    <!-- TABLE OF CONTENTS SIDEBAR -->
+    <aside class="toc-sidebar">
+      <div class="toc-header">
+        <div class="toc-label">Privacy Policy</div>
+        <div class="toc-date">Effective: 1 January 2025</div>
+      </div>
+      <nav class="toc-nav" aria-label="Policy sections">
+        <a href="#overview"      class="toc-link active"><span class="toc-num">01</span>Overview</a>
+        <a href="#who-we-are"    class="toc-link"><span class="toc-num">02</span>Who We Are</a>
+        <a href="#data-collected" class="toc-link"><span class="toc-num">03</span>Data We Collect</a>
+        <a href="#how-we-use"    class="toc-link"><span class="toc-num">04</span>How We Use Data</a>
+        <a href="#cookies"       class="toc-link"><span class="toc-num">05</span>Cookies</a>
+        <a href="#sharing"       class="toc-link"><span class="toc-num">06</span>Data Sharing</a>
+        <a href="#retention"     class="toc-link"><span class="toc-num">07</span>Data Retention</a>
+        <a href="#security"      class="toc-link"><span class="toc-num">08</span>Security</a>
+        <a href="#rights"        class="toc-link"><span class="toc-num">09</span>Your Rights</a>
+        <a href="#third-parties" class="toc-link"><span class="toc-num">10</span>Third-Party Links</a>
+        <a href="#changes"       class="toc-link"><span class="toc-num">11</span>Policy Changes</a>
+        <a href="#contact-us"    class="toc-link"><span class="toc-num">12</span>Contact Us</a>
+      </nav>
+    </aside>
+
+    <!-- DOCUMENT CONTENT -->
+    <main class="doc-content">
+
+      <div class="doc-title-block">
+        <div class="doc-eyebrow">
+          <span class="doc-eyebrow-chip">Legal Document</span>
+          <div class="doc-eyebrow-sep"></div>
+          <span class="doc-eyebrow-ver">privacy.html</span>
+        </div>
+        <h1>Privacy Policy</h1>
+        <p>This Privacy Policy describes how Creation (International) Media Limited collects, uses, and protects information submitted through this website. This site is operated for business-to-business informational and inquiry purposes only. We do not operate consumer-facing services, accept retail client funds, or provide financial advice.</p>
+        <div class="doc-meta-row">
+          <div class="doc-meta-item">
+            <div class="dmi-key">Effective Date</div>
+            <div class="dmi-val">1 January 2025</div>
+          </div>
+          <div class="doc-meta-item">
+            <div class="dmi-key">Jurisdiction</div>
+            <div class="dmi-val">Hong Kong SAR</div>
+          </div>
+          <div class="doc-meta-item">
+            <div class="dmi-key">Controller</div>
+            <div class="dmi-val">Creation (International) Media Limited</div>
+          </div>
+          <div class="doc-meta-item">
+            <div class="dmi-key">Contact</div>
+            <div class="dmi-val">enquiry@c-m.hk</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 01 OVERVIEW -->
+      <div class="policy-section" id="overview">
+        <div class="section-num-head">
+          <span class="sec-num-badge">01</span>
+          <div class="sec-rule"></div>
+        </div>
+        <h2>Overview</h2>
+        <p>Creation (International) Media Limited ("we", "us", "our") is committed to protecting the privacy of individuals who interact with this website. This policy applies to information collected through the contact and inquiry forms on this site, through standard web server logs, and through cookies placed on your device when you browse our pages.</p>
+        <p>This website is directed at corporate entities and their authorised representatives. We do not knowingly collect personal data from individuals acting in a private retail capacity. If you are an individual submitting an inquiry on behalf of a registered corporate entity, the data you provide is processed solely for the purpose of evaluating and responding to that business inquiry.</p>
+        <div class="info-box">
+          <div class="info-box-label">Scope</div>
+          <p>This policy covers data collected via this website only. It does not govern data processed under separate service agreements with onboarded corporate clients, which is subject to those agreements' data handling terms.</p>
+        </div>
+      </div>
+
+      <!-- 02 WHO WE ARE -->
+      <div class="policy-section" id="who-we-are">
+        <div class="section-num-head">
+          <span class="sec-num-badge">02</span>
+          <div class="sec-rule"></div>
+        </div>
+        <h2>Who We Are</h2>
+        <p>The data controller for information collected through this website is:</p>
+        <div class="info-box">
+          <div class="info-box-label">Data Controller</div>
+          <p>
+            Creation (International) Media Limited<br>
+            Room 05, 5/F, Tower 1, Nanyang Centre<br>
+            75 Mody Road, Tsim Sha Tsui, Kowloon<br>
+            Hong Kong SAR<br>
+            Email: <a href="mailto:enquiry@c-m.hk" style="color:var(--teal);text-decoration:none;">enquiry@c-m.hk</a>
+          </p>
+        </div>
+        <p>We are a backend technology infrastructure provider delivering B2B services to registered corporate entities. We do not operate as a licensed broker, financial adviser, or retail financial services provider.</p>
+      </div>
+
+      <!-- 03 DATA COLLECTED -->
+      <div class="policy-section" id="data-collected">
+        <div class="section-num-head">
+          <span class="sec-num-badge">03</span>
+          <div class="sec-rule"></div>
+        </div>
+        <h2>Data We Collect</h2>
+        <p>We collect information only through specific and limited channels. The categories of data collected are:</p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Data Category</th>
+              <th>Source</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>First and last name</td>
+              <td>Contact form</td>
+              <td>Identifying the authorised representative submitting the inquiry</td>
+            </tr>
+            <tr>
+              <td>Corporate email address</td>
+              <td>Contact form</td>
+              <td>Responding to enterprise inquiries</td>
+            </tr>
+            <tr>
+              <td>Company name</td>
+              <td>Contact form</td>
+              <td>Identifying the corporate entity making the inquiry</td>
+            </tr>
+            <tr>
+              <td>Corporate registration number</td>
+              <td>Contact form</td>
+              <td>Initial entity verification prior to any service scoping</td>
+            </tr>
+            <tr>
+              <td>Estimated monthly processing volume</td>
+              <td>Contact form</td>
+              <td>Scoping appropriateness of services for the entity</td>
+            </tr>
+            <tr>
+              <td>Message and requirements</td>
+              <td>Contact form</td>
+              <td>Understanding the entity's technical and operational requirements</td>
+            </tr>
+            <tr>
+              <td>IP address and browser data</td>
+              <td>Server logs</td>
+              <td>Security monitoring, abuse prevention, and site analytics</td>
+            </tr>
+            <tr>
+              <td>Cookie identifiers</td>
+              <td>Browser cookies</td>
+              <td>Session management and anonymous usage analytics</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>We do not collect payment card data, government-issued identification documents, or sensitive personal data through this website. We do not collect data from individuals acting as retail consumers.</p>
+      </div>
+
+      <!-- 04 HOW WE USE DATA -->
+      <div class="policy-section" id="how-we-use">
+        <div class="section-num-head">
+          <span class="sec-num-badge">04</span>
+          <div class="sec-rule"></div>
+        </div>
+        <h2>How We Use Data</h2>
+        <p>Information submitted through the contact form is used for the following purposes:</p>
+        <ul>
+          <li>Evaluating whether the submitting entity meets our B2B client criteria and falls within the scope of services we provide</li>
+          <li>Responding to enterprise inquiries and coordinating follow-up communication with the relevant representative</li>
+          <li>Conducting initial entity verification using the corporate registration number provided</li>
+          <li>Maintaining records of business correspondence for internal audit and compliance purposes</li>
+        </ul>
+        <p>Server log data and cookie data are used to monitor site security, detect and prevent abusive or automated access, and generate anonymous aggregated analytics about site usage. This data is not used to build individual profiles or for targeted advertising of any kind.</p>
+        <p>We do not use personal data submitted through this website for marketing to individuals, for automated decision-making with legal effect, or for any purpose beyond those described above.</p>
+      </div>
+
+      <!-- 05 COOKIES -->
+      <div class="policy-section" id="cookies">
+        <div class="section-num-head">
+          <span class="sec-num-badge">05</span>
+          <div class="sec-rule"></div>
+        </div>
+        <h2>Cookies</h2>
+        <p>This website uses a small number of cookies. We do not use cookies for advertising, behavioural tracking, or cross-site profiling. The cookies placed by this site fall into two categories:</p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Cookie Type</th>
+              <th>Purpose</th>
+              <th>Duration</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Session cookies</td>
+              <td>Maintaining browsing session state while navigating the site</td>
+              <td>Deleted when browser is closed</td>
+            </tr>
+            <tr>
+              <td>Analytics cookies</td>
+              <td>Anonymous aggregated measurement of page visits and navigation patterns</td>
+              <td>Up to 12 months</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>You can control and delete cookies through your browser settings. Disabling cookies will not prevent you from accessing any content on this website. We do not use third-party advertising cookies or social media tracking pixels on any page of this site.</p>
+        <div class="info-box">
+          <div class="info-box-label">No Ad Tracking</div>
+          <p>We do not allow advertisers to place cookies on this site and we do not participate in any advertising network or retargeting program.</p>
+        </div>
+      </div>
+
+      <!-- 06 SHARING -->
+      <div class="policy-section" id="sharing">
+        <div class="section-num-head">
+          <span class="sec-num-badge">06</span>
+          <div class="sec-rule"></div>
+        </div>
+        <h2>Data Sharing</h2>
+        <p>We do not sell personal data to third parties. We do not share personal data submitted through this website with third parties for marketing purposes. Data may be shared in limited and specific circumstances:</p>
+        <ul>
+          <li>With professional advisers (legal, compliance, or audit) where disclosure is necessary for the legitimate operation of our business, subject to confidentiality obligations</li>
+          <li>With technology service providers who support the operation of this website (for example, hosting infrastructure), where those providers are contractually bound not to use the data for any independent purpose</li>
+          <li>With regulatory authorities or law enforcement bodies where we are required to do so by applicable law, court order, or regulatory obligation</li>
+        </ul>
+        <p>Any third-party service providers engaged in connection with this website are required to process data only on our instructions and in accordance with applicable data protection obligations. We do not transfer data to third parties for their own commercial purposes.</p>
+      </div>
+
+      <!-- 07 RETENTION -->
+      <div class="policy-section" id="retention">
+        <div class="section-num-head">
+          <span class="sec-num-badge">07</span>
+          <div class="sec-rule"></div>
+        </div>
+        <h2>Data Retention</h2>
+        <p>We retain data collected through this website for the following periods:</p>
+        <ul>
+          <li>Contact form submissions from entities that do not proceed to onboarding are retained for a period of 24 months from the date of submission, after which they are securely deleted</li>
+          <li>Contact form submissions from entities that proceed to onboarding are retained in accordance with the data handling terms of the applicable service agreement</li>
+          <li>Server log data is retained for a maximum of 90 days for security monitoring purposes</li>
+          <li>Analytics cookie data is retained for up to 12 months</li>
+        </ul>
+        <p>After the applicable retention period expires, data is either securely deleted or anonymised such that it can no longer be associated with an identifiable individual or entity.</p>
+      </div>
+
+      <!-- 08 SECURITY -->
+      <div class="policy-section" id="security">
+        <div class="section-num-head">
+          <span class="sec-num-badge">08</span>
+          <div class="sec-rule"></div>
+        </div>
+        <h2>Security</h2>
+        <p>We apply technical and organisational measures to protect data collected through this website against unauthorised access, loss, or disclosure. These measures include encryption of data in transit, access controls restricting data to authorised personnel, and regular review of security practices.</p>
+        <p>While we maintain appropriate safeguards, no method of transmission over the internet or electronic storage is entirely secure. In the event of a data security incident affecting data collected through this website, we will take appropriate steps in accordance with applicable law, including notifying affected individuals where required.</p>
+      </div>
+
+      <!-- 09 YOUR RIGHTS -->
+      <div class="policy-section" id="rights">
+        <div class="section-num-head">
+          <span class="sec-num-badge">09</span>
+          <div class="sec-rule"></div>
+        </div>
+        <h2>Your Rights</h2>
+        <p>Individuals whose personal data has been collected through this website may have certain rights in respect of that data, subject to applicable law. These may include:</p>
+        <ul>
+          <li>The right to request access to personal data we hold about you</li>
+          <li>The right to request correction of inaccurate or incomplete data</li>
+          <li>The right to request deletion of your personal data, subject to our legal obligations to retain certain records</li>
+          <li>The right to object to or restrict the processing of your data in certain circumstances</li>
+          <li>The right to receive a copy of your data in a structured, machine-readable format where applicable</li>
+        </ul>
+        <p>To exercise any of these rights, submit a written request to <a href="mailto:enquiry@c-m.hk" style="color:var(--teal);text-decoration:none;">enquiry@c-m.hk</a> with sufficient detail to identify the data concerned and the nature of your request. We will respond within a reasonable period and in accordance with applicable requirements.</p>
+        <div class="info-box">
+          <div class="info-box-label">Note on Scope</div>
+          <p>These rights apply to personal data collected through this website. Data processed under service agreements with onboarded corporate clients is governed by those agreements and the applicable regulatory framework for B2B data processing.</p>
+        </div>
+      </div>
+
+      <!-- 10 THIRD-PARTY LINKS -->
+      <div class="policy-section" id="third-parties">
+        <div class="section-num-head">
+          <span class="sec-num-badge">10</span>
+          <div class="sec-rule"></div>
+        </div>
+        <h2>Third-Party Links</h2>
+        <p>This website does not contain links to third-party consumer websites, social media profiles, or external services that would involve the transfer of personal data to third-party platforms. Where links to external sites are included for reference purposes, we are not responsible for the privacy practices of those sites and recommend reviewing their privacy policies independently.</p>
+      </div>
+
+      <!-- 11 CHANGES -->
+      <div class="policy-section" id="changes">
+        <div class="section-num-head">
+          <span class="sec-num-badge">11</span>
+          <div class="sec-rule"></div>
+        </div>
+        <h2>Policy Changes</h2>
+        <p>We may update this Privacy Policy from time to time to reflect changes in our practices, technology, or applicable legal requirements. When we make material changes, we will update the effective date shown at the top of this document. We encourage you to review this policy periodically. Continued use of this website after a change is posted constitutes acceptance of the revised policy.</p>
+        <p>We will not make changes to this policy that retroactively reduce the protections afforded to data already collected without providing appropriate notice.</p>
+      </div>
+
+      <!-- 12 CONTACT US -->
+      <div class="policy-section" id="contact-us">
+        <div class="section-num-head">
+          <span class="sec-num-badge">12</span>
+          <div class="sec-rule"></div>
+        </div>
+        <h2>Contact Us</h2>
+        <p>For questions about this Privacy Policy, to exercise your data rights, or to report a concern about how your data has been handled, contact us at:</p>
+        <div class="contact-block">
+          <div class="cb-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 4l6 4 6-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><rect x="1" y="3" width="14" height="10" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>
+          </div>
+          <div class="cb-body">
+            <div class="cb-label">Data &amp; Privacy Enquiries</div>
+            <div class="cb-detail">
+              Creation (International) Media Limited<br>
+              Room 05, 5/F, Tower 1, Nanyang Centre<br>
+              75 Mody Road, Tsim Sha Tsui, Kowloon<br>
+              Hong Kong SAR<br><br>
+              Email: <a href="mailto:enquiry@c-m.hk">enquiry@c-m.hk</a><br>
+              Subject line: <code style="font-family:var(--mono);font-size:11px;color:var(--teal);background:var(--teal-dim);border:1px solid var(--border-glow);padding:1px 5px;">Privacy Request</code>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-logo-text">Creation (International) Media Limited</div>
+          <p style="font-size:13px;color:var(--text-dim);font-weight:300;line-height:1.7;">
+            Room 05, 5/F, Tower 1, Nanyang Centre<br>
+            75 Mody Road, Tsim Sha Tsui, Kowloon
+          </p>
+          <div class="footer-compliance">
+            We provide backend technology infrastructure and API routing for<br>
+            registered corporate entities. We do not provide financial advice,<br>
+            accept retail client funds, or operate as a licensed broker.
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="platform.html">Platform</a></li>
+            <li><a href="api.html">API Documentation</a></li>
+            <li><a href="company.html">Company</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-contact">
+          <h4>Contact</h4>
+          <p>
+            Enterprise inquiries only.<br><br>
+            <a href="mailto:enquiry@c-m.hk">enquiry@c-m.hk</a><br><br>
+            Corporate registration documentation<br>
+            required prior to onboarding.
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">&copy; 2025 Creation (International) Media Limited. All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal for sections
+    const sections = document.querySelectorAll('.policy-section');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.06 });
+    sections.forEach(s => io.observe(s));
+
+    // TOC active link tracking
+    const tocLinks = document.querySelectorAll('.toc-link');
+    const sectionEls = document.querySelectorAll('.policy-section[id]');
+
+    const tocObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          tocLinks.forEach(l => {
+            l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-15% 0px -75% 0px' });
+
+    sectionEls.forEach(s => tocObserver.observe(s));
+  </script>
+
+</body>
+</html>

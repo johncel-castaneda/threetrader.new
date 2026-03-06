@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Use | Creation (International) Media Limited</title>
+  <meta name="description" content="Terms of Use for Creation (International) Media Limited. Covers site use, no financial advice, no retail services, intellectual property, and limitation of liability." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Karla:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-deep:      #07090f;
+      --bg-mid:       #0d1120;
+      --bg-card:      #111827;
+      --border:       rgba(255,255,255,0.07);
+      --border-glow:  rgba(200,168,75,0.2);
+      --border-teal:  rgba(0,210,180,0.18);
+      --teal:         #00d2b4;
+      --teal-dim:     rgba(0,210,180,0.06);
+      --gold:         #c8a84b;
+      --gold-dim:     rgba(200,168,75,0.06);
+      --text-primary: #eef0f5;
+      --text-muted:   #7a8399;
+      --text-dim:     #4a5268;
+      --mono:         'Share Tech Mono', monospace;
+      --display:      'Chakra Petch', sans-serif;
+      --sans:         'Karla', sans-serif;
+      --content-w:    720px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* Subtle vertical rule texture — different from privacy.html */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(200,168,75,0.018) 0px,
+        rgba(200,168,75,0.018) 1px,
+        transparent 1px,
+        transparent 60px
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 68px;
+      background: rgba(7,9,15,0.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-mark { width: 34px; height: 34px; flex-shrink: 0; }
+    .nav-logo-mark svg { width: 100%; height: 100%; }
+
+    .nav-logo-text {
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .nav-logo-text span {
+      display: block;
+      font-weight: 300;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--teal); }
+
+    /* ── LAYOUT ── */
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: 100vh;
+      padding-top: 68px;
+    }
+
+    /* ── TOC SIDEBAR ── */
+    .toc-sidebar {
+      position: sticky;
+      top: 68px;
+      height: calc(100vh - 68px);
+      overflow-y: auto;
+      scrollbar-width: none;
+      background: var(--bg-mid);
+      border-right: 1px solid var(--border);
+      padding: 40px 0;
+    }
+
+    .toc-sidebar::-webkit-scrollbar { display: none; }
+
+    .toc-header {
+      padding: 0 24px 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .toc-label {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .toc-date {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      margin-top: 6px;
+    }
+
+    .toc-nav { padding: 0 8px; }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--text-dim);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+      line-height: 1.4;
+    }
+
+    .toc-link:hover {
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.025);
+    }
+
+    .toc-link.active {
+      color: var(--gold);
+      border-left-color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    .toc-num {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--text-dim);
+      flex-shrink: 0;
+      width: 18px;
+    }
+
+    .toc-link.active .toc-num { color: var(--gold); }
+
+    /* ── CONTENT ── */
+    .doc-content {
+      padding: 64px 9vw 100px;
+      max-width: calc(var(--content-w) + 18vw);
+    }
+
+    /* title block */
+    .doc-title-block {
+      margin-bottom: 56px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+      opacity: 0;
+      animation: fadeUp 0.7s 0.1s forwards;
+    }
+
+    .doc-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .doc-eyebrow-chip {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border-glow);
+      padding: 3px 10px;
+      background: var(--gold-dim);
+    }
+
+    .doc-eyebrow-sep { width: 1px; height: 14px; background: var(--border); }
+
+    .doc-eyebrow-ver {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+    }
+
+    .doc-title-block h1 {
+      font-family: var(--display);
+      font-size: clamp(26px, 4vw, 46px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .doc-title-block p {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.85;
+      max-width: var(--content-w);
+    }
+
+    .doc-meta-row {
+      display: flex;
+      gap: 32px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    .dmi-key {
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .dmi-val {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* ── POLICY SECTIONS ── */
+    .policy-section {
+      margin-bottom: 60px;
+      scroll-margin-top: 88px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .policy-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-num-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .sec-num-badge {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      border: 1px solid var(--border-glow);
+      padding: 3px 8px;
+      background: var(--gold-dim);
+      flex-shrink: 0;
+    }
+
+    .sec-rule {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .policy-section h2 {
+      font-family: var(--display);
+      font-size: clamp(16px, 2vw, 22px);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .policy-section p {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.9;
+      margin-bottom: 14px;
+      max-width: var(--content-w);
+    }
+
+    .policy-section p:last-child { margin-bottom: 0; }
+
+    .policy-section ul {
+      list-style: none;
+      margin: 0 0 14px;
+      max-width: var(--content-w);
+    }
+
+    .policy-section ul li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      line-height: 1.8;
+    }
+
+    .policy-section ul li::before {
+      content: '';
+      flex-shrink: 0;
+      margin-top: 11px;
+      width: 14px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    /* info box — gold accent for Terms */
+    .info-box {
+      margin: 20px 0;
+      padding: 20px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      max-width: var(--content-w);
+    }
+
+    .info-box.critical {
+      border-left-color: var(--gold);
+      background: var(--gold-dim);
+      border-color: var(--border-glow);
+    }
+
+    .info-box-label {
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .info-box p {
+      font-size: 13px;
+      margin-bottom: 0;
+    }
+
+    /* definition table */
+    .def-table {
+      width: 100%;
+      max-width: var(--content-w);
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 13px;
+    }
+
+    .def-table th {
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    .def-table td {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--text-muted);
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.7;
+    }
+
+    .def-table tr:last-child td { border-bottom: none; }
+    .def-table tr:hover td { background: rgba(255,255,255,0.015); }
+
+    .def-table td:first-child {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--gold);
+      white-space: nowrap;
+      font-weight: 400;
+    }
+
+    /* contact block */
+    .contact-block {
+      margin-top: 24px;
+      padding: 24px 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      max-width: var(--content-w);
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .cb-icon {
+      flex-shrink: 0;
+      width: 36px; height: 36px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+    }
+
+    .cb-label {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+
+    .cb-detail {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .cb-detail a { color: var(--teal); text-decoration: none; }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      background: var(--bg-mid);
+      border-top: 1px solid var(--border);
+      padding: 60px 48px 40px;
+    }
+
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-logo-text {
+      font-family: var(--display);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .footer-compliance {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+      line-height: 1.85;
+      margin-top: 12px;
+    }
+
+    .footer-col h4 {
+      font-family: var(--display);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+
+    .footer-col ul li a {
+      font-size: 13px;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+      font-weight: 300;
+    }
+
+    .footer-col ul li a:hover { color: var(--teal); }
+
+    .footer-contact p {
+      font-size: 13px;
+      color: var(--text-dim);
+      font-weight: 300;
+      line-height: 1.75;
+    }
+
+    .footer-contact a { color: var(--teal); text-decoration: none; }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 28px;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+    }
+
+    .footer-legal { display: flex; gap: 24px; }
+
+    .footer-legal a {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-legal a:hover { color: var(--teal); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="safe.html" class="nav-logo">
+      <div class="nav-logo-mark">
+        <svg viewBox="0 0 34 34" fill="none">
+          <rect x="1" y="1" width="32" height="32" stroke="rgba(0,210,180,0.4)" stroke-width="1"/>
+          <path d="M7 27 L17 7 L27 27" stroke="#00d2b4" stroke-width="1.5" fill="none"/>
+          <path d="M10 22 L24 22" stroke="#c8a84b" stroke-width="1" opacity="0.7"/>
+          <circle cx="17" cy="7" r="2" fill="#00d2b4"/>
+        </svg>
+      </div>
+      <div class="nav-logo-text">
+        Creation Media
+        <span>International Limited</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="platform.html">Platform</a></li>
+      <li><a href="api.html">API Documentation</a></li>
+      <li><a href="company.html">Company</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrap">
+
+    <!-- TOC SIDEBAR -->
+    <aside class="toc-sidebar">
+      <div class="toc-header">
+        <div class="toc-label">Terms of Use</div>
+        <div class="toc-date">Effective: 1 January 2025</div>
+      </div>
+      <nav class="toc-nav" aria-label="Terms sections">
+        <a href="#acceptance"       class="toc-link active"><span class="toc-num">01</span>Acceptance</a>
+        <a href="#definitions"      class="toc-link"><span class="toc-num">02</span>Definitions</a>
+        <a href="#site-use"         class="toc-link"><span class="toc-num">03</span>Permitted Site Use</a>
+        <a href="#no-financial"     class="toc-link"><span class="toc-num">04</span>No Financial Advice</a>
+        <a href="#no-retail"        class="toc-link"><span class="toc-num">05</span>No Retail Services</a>
+        <a href="#ip"               class="toc-link"><span class="toc-num">06</span>Intellectual Property</a>
+        <a href="#accuracy"         class="toc-link"><span class="toc-num">07</span>Accuracy of Information</a>
+        <a href="#third-party"      class="toc-link"><span class="toc-num">08</span>Third-Party Content</a>
+        <a href="#liability"        class="toc-link"><span class="toc-num">09</span>Limitation of Liability</a>
+        <a href="#indemnity"        class="toc-link"><span class="toc-num">10</span>Indemnity</a>
+        <a href="#governing-law"    class="toc-link"><span class="toc-num">11</span>Governing Law</a>
+        <a href="#changes"          class="toc-link"><span class="toc-num">12</span>Changes to Terms</a>
+        <a href="#contact-us"       class="toc-link"><span class="toc-num">13</span>Contact</a>
+      </nav>
+    </aside>
+
+    <!-- DOCUMENT CONTENT -->
+    <main class="doc-content">
+
+      <div class="doc-title-block">
+        <div class="doc-eyebrow">
+          <span class="doc-eyebrow-chip">Legal Document</span>
+          <div class="doc-eyebrow-sep"></div>
+          <span class="doc-eyebrow-ver">terms.html</span>
+        </div>
+        <h1>Terms of Use</h1>
+        <p>These Terms of Use govern your access to and use of the website operated by Creation (International) Media Limited. By accessing this site you agree to be bound by these terms. If you do not agree, you must not use this site.</p>
+        <div class="doc-meta-row">
+          <div>
+            <div class="dmi-key">Effective Date</div>
+            <div class="dmi-val">1 January 2025</div>
+          </div>
+          <div>
+            <div class="dmi-key">Governing Law</div>
+            <div class="dmi-val">Hong Kong SAR</div>
+          </div>
+          <div>
+            <div class="dmi-key">Operator</div>
+            <div class="dmi-val">Creation (International) Media Limited</div>
+          </div>
+          <div>
+            <div class="dmi-key">Contact</div>
+            <div class="dmi-val">enquiry@c-m.hk</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 01 ACCEPTANCE -->
+      <div class="policy-section" id="acceptance">
+        <div class="section-num-head">
+          <span class="sec-num-badge">01</span>
+          <div class="sec-rule"></div>
+        </div>
+        <h2>Acceptance of Terms</h2>
+        <p>By accessing, browsing, or otherwise using this website, you confirm that you have read, understood, and agree to be bound by these Terms of Use and our Privacy Policy, which is incorporated by reference. These terms apply to all visitors and users of this site.</p>
+        <p>If you are accessing this site on behalf of a corporate entity, you represent that you have the authority to bind that entity to these terms, and references to "you" include both you personally and that entity.</p>
+        <div class="info-box critical">
+          <div class="info-box-label">Important</div>
+          <p>This website is operated for business-to-business informational purposes only. It is not directed at retail consumers. If you are accessing this site as an individual seeking personal financial products or services, these terms confirm that no such products or services are available here.</p>
+        </div>
+      </div>
+
+      <!-- 02 DEFINITIONS -->
+      <div class="policy-section" id="definitions">
+        <div class="section-num-head">
+          <span class="sec-num-badge">02</span>
+          <div class="sec-rule"></div>
+        </div>
+        <h2>Definitions</h2>
+        <p>In these Terms of Use, the following terms have the meanings set out below:</p>
+        <table class="def-table">
+          <thead>
+            <tr>
+              <th>Term</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>"Company"</td>
+              <td>Creation (International) Media Limited, a company registered in Hong Kong SAR, with registered address at Room 05, 5/F, Tower 1, Nanyang Centre, 75 Mody Road, Tsim Sha Tsui, Kowloon.</td>
+            </tr>
+            <tr>
+              <td>"Site"</td>
+              <td>The website operated by the Company, including all pages, content, and materials accessible at its domain.</td>
+            </tr>
+            <tr>
+              <td>"Content"</td>
+              <td>All text, data, graphics, code, documentation, and other materials published on the Site by the Company.</td>
+            </tr>
+            <tr>
+              <td>"User"</td>
+              <td>Any person or corporate entity that accesses or uses the Site.</td>
+            </tr>
+            <tr>
+              <td>"Corporate Entity"</td>
+              <td>A registered legal entity, including companies, partnerships, and other bodies corporate, that engages with the Company for B2B infrastructure services.</td>
+            </tr>
+            <tr>
+              <td>"Services"</td>
+              <td>The B2B technology infrastructure, API routing, and related services offered by the Company to onboarded Corporate Entities under separate service agreements.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 03 SITE USE -->
+      <div class="policy-section" id="site-use">
+        <div class="section-num-head">
+          <span class="sec-num-badge">03</span>
+          <div class="sec-rule"></div>
+        </div>
+        <h2>Permitted Site Use</h2>
+        <p>You may use this Site solely for the purpose of obtaining information about the Company and its B2B infrastructure services and for submitting enterprise inquiries through the contact form. The following uses are expressly prohibited:</p>
+        <ul>
+          <li>Using the Site for any unlawful purpose or in violation of any applicable local, national, or international law or regulation</li>
+          <li>Attempting to gain unauthorised access to any part of the Site, its servers, or any system connected to it</li>
+          <li>Transmitting any unsolicited or unauthorised advertising, promotional material, or spam</li>
+          <li>Introducing any virus, trojan, worm, logic bomb, or other malicious or technologically harmful material</li>
+          <li>Scraping, harvesting, or systematically extracting data from the Site by automated means without our express written consent</li>
+          <li>Reproducing, duplicating, copying, or re-selling any part of the Site in contravention of these Terms of Use</li>
+          <li>Using the Site in any way that could disable, overburden, damage, or impair it or interfere with any other user's use of the Site</li>
+        </ul>
+        <p>We reserve the right to suspend or terminate access to the Site for any user who breaches these terms, without notice and without liability.</p>
+      </div>
+
+      <!-- 04 NO FINANCIAL ADVICE -->
+      <div class="policy-section" id="no-financial">
+        <div class="section-num-head">
+          <span class="sec-num-badge">04</span>
+          <div class="sec-rule"></div>
+        </div>
+        <h2>No Financial Advice</h2>
+        <p>Nothing on this Site constitutes financial advice, investment advice, trading advice, or any other form of advice regulated under applicable financial services legislation. The Content on this Site is provided for general informational and B2B commercial purposes only.</p>
+        <p>The Company is not licensed as a financial adviser, investment manager, or broker-dealer in any jurisdiction. We do not hold ourselves out as providing any regulated financial service through this Site. Any descriptions of financial instruments, market data, trading infrastructure, or execution systems on this Site are provided solely to describe the technical capabilities of infrastructure we supply to onboarded corporate clients, and do not constitute advice or recommendations regarding those instruments.</p>
+        <div class="info-box critical">
+          <div class="info-box-label">No Advisory Relationship</div>
+          <p>Accessing this Site does not create any advisory, fiduciary, or client relationship between you and the Company. The Company owes no duty of care to users of this Site in respect of investment or trading decisions.</p>
+        </div>
+        <p>If you require financial, investment, or trading advice, you should consult a duly licensed and regulated professional in your jurisdiction.</p>
+      </div>
+
+      <!-- 05 NO RETAIL SERVICES -->
+      <div class="policy-section" id="no-retail">
+        <div class="section-num-head">
+          <span class="sec-num-badge">05</span>
+          <div class="sec-rule"></div>
+        </div>
+        <h2>No Retail Services</h2>
+        <p>The Company does not provide financial products or services to retail clients, private individuals, or any person acting outside the course of a business. This Site does not offer, and should not be construed as offering, any of the following to retail users:</p>
+        <ul>
+          <li>Trading accounts, brokerage accounts, or any account through which an individual may trade financial instruments</li>
+          <li>Foreign exchange, contract for difference (CFD), cryptocurrency, or any other speculative investment product</li>
+          <li>Deposit-taking, funds management, portfolio management, or custody services</li>
+          <li>Any regulated financial product or service directed at consumers under applicable financial services law</li>
+        </ul>
+        <p>The Company does not accept funds from retail clients and does not facilitate retail trading activity of any kind through this Site or otherwise. All services described on this Site are delivered exclusively to registered Corporate Entities under formal B2B service agreements, following completion of entity verification and onboarding procedures.</p>
+        <p>If you have accessed this Site in the belief that it offers retail financial products or services, please be aware that it does not, and you should seek services from a licensed retail broker or financial services provider in your jurisdiction.</p>
+      </div>
+
+      <!-- 06 INTELLECTUAL PROPERTY -->
+      <div class="policy-section" id="ip">
+        <div class="section-num-head">
+          <span class="sec-num-badge">06</span>
+          <div class="sec-rule"></div>
+        </div>
+        <h2>Intellectual Property</h2>
+        <p>All Content on this Site, including but not limited to text, graphics, logos, interface designs, code, data structures, API documentation, and technical descriptions, is the property of Creation (International) Media Limited or its licensors and is protected by applicable intellectual property laws.</p>
+        <p>You are granted a limited, non-exclusive, non-transferable, revocable licence to access and view the Content on this Site solely for the purpose of evaluating whether to engage the Company's B2B services. This licence does not permit you to:</p>
+        <ul>
+          <li>Copy, reproduce, or distribute any Content for any commercial purpose without our prior written consent</li>
+          <li>Modify, adapt, translate, or create derivative works based on any Content</li>
+          <li>Remove or alter any copyright, trademark, or other proprietary notices contained in the Content</li>
+          <li>Use the Company's name, logo, or trademarks in any manner that implies endorsement or affiliation without our prior written consent</li>
+          <li>Republish any API documentation, code samples, or technical specifications from this Site in any external publication or product</li>
+        </ul>
+        <p>Nothing in these Terms of Use transfers any intellectual property rights to you. All rights not expressly granted are reserved by the Company.</p>
+      </div>
+
+      <!-- 07 ACCURACY -->
+      <div class="policy-section" id="accuracy">
+        <div class="section-num-head">
+          <span class="sec-num-badge">07</span>
+          <div class="sec-rule"></div>
+        </div>
+        <h2>Accuracy of Information</h2>
+        <p>The Company endeavours to ensure that the Content on this Site is accurate and up to date at the time of publication. However, we make no representation or warranty, express or implied, as to the accuracy, completeness, currency, or fitness for any particular purpose of any Content on this Site.</p>
+        <p>Technical specifications, latency figures, uptime statistics, and infrastructure descriptions referenced on this Site are indicative and illustrative. Actual service parameters are governed solely by the terms of individual service agreements entered into with onboarded Corporate Entities. Information on this Site should not be relied upon as a binding representation of service capability or performance.</p>
+        <p>We reserve the right to modify, update, or remove any Content at any time without notice.</p>
+      </div>
+
+      <!-- 08 THIRD-PARTY CONTENT -->
+      <div class="policy-section" id="third-party">
+        <div class="section-num-head">
+          <span class="sec-num-badge">08</span>
+          <div class="sec-rule"></div>
+        </div>
+        <h2>Third-Party Content and Links</h2>
+        <p>This Site may reference third-party products, services, platforms, data centres, or technology providers by name for descriptive purposes. Any such references do not constitute an endorsement, partnership, or affiliation with those third parties unless expressly stated.</p>
+        <p>Where the Site contains links to external websites or resources, those links are provided for reference only. The Company has no control over the content of external sites and accepts no responsibility for them or for any loss or damage that may arise from your use of those sites. You access external links at your own risk and subject to the terms and conditions of those third-party sites.</p>
+      </div>
+
+      <!-- 09 LIMITATION OF LIABILITY -->
+      <div class="policy-section" id="liability">
+        <div class="section-num-head">
+          <span class="sec-num-badge">09</span>
+          <div class="sec-rule"></div>
+        </div>
+        <h2>Limitation of Liability</h2>
+        <p>To the fullest extent permitted by applicable law, the Company excludes all liability for any loss or damage of any kind arising out of or in connection with your use of, or inability to use, this Site or its Content. This includes, without limitation:</p>
+        <ul>
+          <li>Direct, indirect, incidental, special, consequential, or punitive loss or damage</li>
+          <li>Loss of profits, revenue, business, contracts, anticipated savings, or goodwill</li>
+          <li>Loss or corruption of data or information</li>
+          <li>Any loss or damage arising from reliance on Content published on this Site</li>
+          <li>Any loss or damage resulting from interruption to, or unavailability of, the Site</li>
+          <li>Any loss or damage caused by viruses, distributed denial-of-service attacks, or other technologically harmful material that may infect your equipment due to your use of this Site</li>
+        </ul>
+        <p>Nothing in these Terms of Use excludes or limits the Company's liability for fraud, fraudulent misrepresentation, death or personal injury caused by negligence, or any other liability that cannot be excluded or limited under applicable law.</p>
+        <div class="info-box">
+          <div class="info-box-label">Service Agreements</div>
+          <p>Liability in respect of Services provided to onboarded Corporate Entities is governed exclusively by the applicable service agreement and is not governed by these Terms of Use.</p>
+        </div>
+      </div>
+
+      <!-- 10 INDEMNITY -->
+      <div class="policy-section" id="indemnity">
+        <div class="section-num-head">
+          <span class="sec-num-badge">10</span>
+          <div class="sec-rule"></div>
+        </div>
+        <h2>Indemnity</h2>
+        <p>You agree to indemnify, defend, and hold harmless the Company and its officers, directors, employees, and agents from and against any claims, liabilities, damages, losses, costs, and expenses (including reasonable legal fees) arising out of or in connection with:</p>
+        <ul>
+          <li>Your breach of these Terms of Use</li>
+          <li>Your use of this Site in a manner not permitted by these terms</li>
+          <li>Any content or data you submit through this Site that is inaccurate, misleading, or in violation of applicable law</li>
+          <li>Any infringement by you of any third-party intellectual property, privacy, or other right</li>
+        </ul>
+      </div>
+
+      <!-- 11 GOVERNING LAW -->
+      <div class="policy-section" id="governing-law">
+        <div class="section-num-head">
+          <span class="sec-num-badge">11</span>
+          <div class="sec-rule"></div>
+        </div>
+        <h2>Governing Law and Jurisdiction</h2>
+        <p>These Terms of Use and any dispute or claim arising out of or in connection with them or their subject matter (including non-contractual disputes or claims) shall be governed by and construed in accordance with the laws of the Hong Kong Special Administrative Region.</p>
+        <p>You irrevocably agree that the courts of Hong Kong SAR shall have exclusive jurisdiction to settle any dispute or claim arising out of or in connection with these Terms of Use or their subject matter. This does not affect our right to seek urgent or interim relief in any jurisdiction where the Company has assets or where your conduct may cause harm.</p>
+      </div>
+
+      <!-- 12 CHANGES -->
+      <div class="policy-section" id="changes">
+        <div class="section-num-head">
+          <span class="sec-num-badge">12</span>
+          <div class="sec-rule"></div>
+        </div>
+        <h2>Changes to These Terms</h2>
+        <p>We may revise these Terms of Use at any time by updating this page. Changes take effect from the date they are published unless we specify otherwise. The effective date at the top of this document will be updated each time a change is made.</p>
+        <p>Your continued use of this Site after any changes are posted constitutes your acceptance of the revised Terms of Use. If you do not agree to the revised terms, you must stop using this Site. We recommend that you review this page periodically to stay informed of any updates.</p>
+        <p>We will not make changes that retroactively impose materially greater obligations on users without providing reasonable notice where practicable.</p>
+      </div>
+
+      <!-- 13 CONTACT -->
+      <div class="policy-section" id="contact-us">
+        <div class="section-num-head">
+          <span class="sec-num-badge">13</span>
+          <div class="sec-rule"></div>
+        </div>
+        <h2>Contact</h2>
+        <p>If you have any questions about these Terms of Use or wish to report a concern about content on this Site, contact us at:</p>
+        <div class="contact-block">
+          <div class="cb-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 4l6 4 6-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><rect x="1" y="3" width="14" height="10" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>
+          </div>
+          <div>
+            <div class="cb-label">Legal &amp; Terms Enquiries</div>
+            <div class="cb-detail">
+              Creation (International) Media Limited<br>
+              Room 05, 5/F, Tower 1, Nanyang Centre<br>
+              75 Mody Road, Tsim Sha Tsui, Kowloon<br>
+              Hong Kong SAR<br><br>
+              Email: <a href="mailto:enquiry@c-m.hk">enquiry@c-m.hk</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-logo-text">Creation (International) Media Limited</div>
+          <p style="font-size:13px;color:var(--text-dim);font-weight:300;line-height:1.7;">
+            Room 05, 5/F, Tower 1, Nanyang Centre<br>
+            75 Mody Road, Tsim Sha Tsui, Kowloon
+          </p>
+          <div class="footer-compliance">
+            We provide backend technology infrastructure and API routing for<br>
+            registered corporate entities. We do not provide financial advice,<br>
+            accept retail client funds, or operate as a licensed broker.
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="platform.html">Platform</a></li>
+            <li><a href="api.html">API Documentation</a></li>
+            <li><a href="company.html">Company</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-contact">
+          <h4>Contact</h4>
+          <p>
+            Enterprise inquiries only.<br><br>
+            <a href="mailto:enquiry@c-m.hk">enquiry@c-m.hk</a><br><br>
+            Corporate registration documentation<br>
+            required prior to onboarding.
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">&copy; 2025 Creation (International) Media Limited. All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const sections = document.querySelectorAll('.policy-section');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.06 });
+    sections.forEach(s => io.observe(s));
+
+    const tocLinks = document.querySelectorAll('.toc-link');
+    const sectionEls = document.querySelectorAll('.policy-section[id]');
+
+    const tocObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          tocLinks.forEach(l => {
+            l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-15% 0px -75% 0px' });
+
+    sectionEls.forEach(s => tocObserver.observe(s));
+  </script>
+
+</body>
+</html>

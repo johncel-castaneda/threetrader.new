@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Enterprise Sales | Creation (International) Media Limited</title>
+  <meta name="description" content="Submit an enterprise inquiry to Creation (International) Media Limited. B2B infrastructure services for registered corporate entities only. Corporate registration documentation required." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Karla:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-deep:      #07090f;
+      --bg-mid:       #0d1120;
+      --bg-card:      #111827;
+      --bg-input:     #0b0e1a;
+      --border:       rgba(255,255,255,0.07);
+      --border-focus: rgba(0,210,180,0.45);
+      --border-glow:  rgba(0,210,180,0.2);
+      --teal:         #00d2b4;
+      --teal-dim:     rgba(0,210,180,0.07);
+      --gold:         #c8a84b;
+      --text-primary: #eef0f5;
+      --text-muted:   #7a8399;
+      --text-dim:     #4a5268;
+      --error:        #f87171;
+      --success:      #22c55e;
+      --mono:         'Share Tech Mono', monospace;
+      --display:      'Chakra Petch', sans-serif;
+      --sans:         'Karla', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Cross-hatch mesh background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,210,180,0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,210,180,0.028) 1px, transparent 1px),
+        linear-gradient(rgba(200,168,75,0.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,168,75,0.012) 1px, transparent 1px);
+      background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 68px;
+      background: rgba(7,9,15,0.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-mark { width: 34px; height: 34px; flex-shrink: 0; }
+    .nav-logo-mark svg { width: 100%; height: 100%; }
+
+    .nav-logo-text {
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .nav-logo-text span {
+      display: block;
+      font-weight: 300;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--teal); }
+    .nav-links a.active { color: var(--teal); }
+
+    /* ── PAGE LAYOUT ── */
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      padding-top: 68px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* ── LEFT PANEL ── */
+    .left-panel {
+      padding: 80px 64px 80px 9vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+      position: sticky;
+      top: 68px;
+      height: calc(100vh - 68px);
+      overflow: hidden;
+    }
+
+    /* large decorative character */
+    .left-deco {
+      position: absolute;
+      bottom: -40px;
+      left: -20px;
+      font-family: var(--display);
+      font-size: clamp(160px, 22vw, 300px);
+      font-weight: 700;
+      color: rgba(255,255,255,0.018);
+      letter-spacing: -0.06em;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* glow */
+    .left-glow {
+      position: absolute;
+      top: 10%;
+      left: -20%;
+      width: 80%;
+      height: 80%;
+      background: radial-gradient(ellipse at 30% 40%, rgba(0,210,180,0.06) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .left-content { position: relative; }
+
+    .left-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.1s forwards;
+    }
+
+    .eyebrow-line { width: 36px; height: 1px; background: var(--teal); }
+
+    .eyebrow-text {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    .left-content h1 {
+      font-family: var(--display);
+      font-size: clamp(28px, 4vw, 52px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      opacity: 0;
+      animation: fadeUp 0.8s 0.22s forwards;
+    }
+
+    .left-content h1 em {
+      font-style: normal;
+      color: var(--teal);
+    }
+
+    .left-desc {
+      margin-top: 20px;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.85;
+      max-width: 420px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.34s forwards;
+    }
+
+    /* info rows */
+    .left-info {
+      margin-top: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.46s forwards;
+    }
+
+    .info-row {
+      display: flex;
+      gap: 20px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-row:first-child { border-top: 1px solid var(--border); }
+
+    .info-icon {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--teal);
+      margin-top: 2px;
+    }
+
+    .info-body {}
+
+    .info-key {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .info-val {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.6;
+    }
+
+    .info-val a {
+      color: var(--teal);
+      text-decoration: none;
+    }
+
+    /* qualification note */
+    .qual-note {
+      margin-top: 32px;
+      padding: 16px 20px;
+      background: var(--teal-dim);
+      border: 1px solid var(--border-glow);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.58s forwards;
+    }
+
+    .qual-dot {
+      flex-shrink: 0;
+      margin-top: 4px;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 6px var(--teal);
+    }
+
+    .qual-text {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    /* ── RIGHT PANEL (form) ── */
+    .right-panel {
+      padding: 80px 9vw 80px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-header {
+      margin-bottom: 40px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.2s forwards;
+    }
+
+    .form-header-label {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+    }
+
+    .form-header h2 {
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* step indicator */
+    .form-steps {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 36px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.3s forwards;
+    }
+
+    .form-step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-num {
+      width: 24px; height: 24px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--text-dim);
+      background: var(--bg-mid);
+      transition: border-color 0.3s, color 0.3s;
+    }
+
+    .step-num.active {
+      border-color: var(--teal);
+      color: var(--teal);
+      background: var(--teal-dim);
+    }
+
+    .step-num.done {
+      border-color: rgba(34,197,94,0.4);
+      color: var(--success);
+      background: rgba(34,197,94,0.08);
+    }
+
+    .step-label {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .step-label.active { color: var(--teal); }
+
+    .step-connector {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      margin: 0 12px;
+      min-width: 20px;
+    }
+
+    /* ── FORM ── */
+    .inquiry-form {
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .form-group.no-mb { margin-bottom: 0; }
+
+    .form-label {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .label-required {
+      color: var(--teal);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 300;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+      border-radius: 0;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--text-dim);
+      font-weight: 300;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(0,210,180,0.07);
+      background: rgba(0,210,180,0.03);
+    }
+
+    .form-input.has-error,
+    .form-select.has-error,
+    .form-textarea.has-error {
+      border-color: rgba(248,113,113,0.5);
+    }
+
+    /* custom select arrow */
+    .select-wrap {
+      position: relative;
+    }
+
+    .select-wrap::after {
+      content: '';
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 5px solid var(--text-dim);
+      pointer-events: none;
+      transition: border-top-color 0.2s;
+    }
+
+    .select-wrap:focus-within::after { border-top-color: var(--teal); }
+
+    .form-select { width: 100%; cursor: pointer; }
+
+    .form-select option {
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 100px;
+      line-height: 1.7;
+    }
+
+    .field-error {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      color: var(--error);
+      display: none;
+    }
+
+    .field-error.visible { display: block; }
+
+    /* field hint */
+    .field-hint {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+
+    /* compliance checkbox */
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin: 20px 0 28px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .checkbox-group:hover { border-color: var(--border-glow); }
+
+    .checkbox-group input[type="checkbox"] {
+      display: none;
+    }
+
+    .checkbox-custom {
+      flex-shrink: 0;
+      width: 16px; height: 16px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .checkbox-custom svg {
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+
+    .checkbox-group input[type="checkbox"]:checked + .checkbox-custom {
+      border-color: var(--teal);
+      background: var(--teal-dim);
+    }
+
+    .checkbox-group input[type="checkbox"]:checked + .checkbox-custom svg {
+      opacity: 1;
+    }
+
+    .checkbox-label {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* submit button */
+    .submit-btn {
+      width: 100%;
+      padding: 16px 28px;
+      background: var(--teal);
+      border: none;
+      color: var(--bg-deep);
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .submit-btn:hover {
+      background: #00ffe8;
+      box-shadow: 0 0 36px rgba(0,210,180,0.35);
+    }
+
+    .submit-btn:disabled {
+      background: var(--text-dim);
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* loading spinner */
+    .btn-spinner {
+      display: none;
+      width: 14px; height: 14px;
+      border: 2px solid rgba(7,9,15,0.3);
+      border-top-color: var(--bg-deep);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    .submit-btn.loading .btn-spinner { display: block; }
+    .submit-btn.loading .btn-label { display: none; }
+    .submit-btn.loading .btn-arrow { display: none; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── SUCCESS STATE ── */
+    .success-screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px;
+      gap: 24px;
+    }
+
+    .success-screen.visible { display: flex; }
+
+    .success-icon {
+      width: 64px; height: 64px;
+      border: 1px solid rgba(34,197,94,0.3);
+      background: rgba(34,197,94,0.08);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--success);
+      animation: scaleIn 0.5s ease-out;
+    }
+
+    @keyframes scaleIn {
+      from { transform: scale(0.5); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    .success-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--success);
+    }
+
+    .success-title {
+      font-family: var(--display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .success-desc {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.8;
+      max-width: 380px;
+    }
+
+    .success-ref {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      background: var(--bg-mid);
+      border-top: 1px solid var(--border);
+      padding: 60px 48px 40px;
+    }
+
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-logo-text {
+      font-family: var(--display);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .footer-compliance {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+      line-height: 1.85;
+      margin-top: 12px;
+    }
+
+    .footer-col h4 {
+      font-family: var(--display);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+
+    .footer-col ul li a {
+      font-size: 13px;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+      font-weight: 300;
+    }
+
+    .footer-col ul li a:hover { color: var(--teal); }
+
+    .footer-contact p {
+      font-size: 13px;
+      color: var(--text-dim);
+      font-weight: 300;
+      line-height: 1.75;
+    }
+
+    .footer-contact a { color: var(--teal); text-decoration: none; }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 28px;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+    }
+
+    .footer-legal { display: flex; gap: 24px; }
+
+    .footer-legal a {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-legal a:hover { color: var(--teal); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="safe.html" class="nav-logo">
+      <div class="nav-logo-mark">
+        <svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="32" height="32" stroke="rgba(0,210,180,0.4)" stroke-width="1"/>
+          <path d="M7 27 L17 7 L27 27" stroke="#00d2b4" stroke-width="1.5" fill="none"/>
+          <path d="M10 22 L24 22" stroke="#c8a84b" stroke-width="1" opacity="0.7"/>
+          <circle cx="17" cy="7" r="2" fill="#00d2b4"/>
+        </svg>
+      </div>
+      <div class="nav-logo-text">
+        Creation Media
+        <span>International Limited</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="platform.html">Platform</a></li>
+      <li><a href="api.html">API Documentation</a></li>
+      <li><a href="company.html">Company</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE -->
+  <div class="page-wrap">
+
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+      <div class="left-glow"></div>
+      <div class="left-deco" aria-hidden="true">&gt;_</div>
+
+      <div class="left-content">
+        <div class="left-eyebrow">
+          <div class="eyebrow-line"></div>
+          <span class="eyebrow-text">Enterprise Sales</span>
+        </div>
+
+        <h1>Request a<br><em>Platform</em><br>Demo</h1>
+
+        <p class="left-desc">
+          All engagements begin with a corporate entity review. Complete the inquiry form to initiate contact with our enterprise team. We respond to qualified corporate entities within two business days.
+        </p>
+
+        <div class="left-info">
+          <div class="info-row">
+            <div class="info-icon">
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2 4l5.5 4L13 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><rect x="1" y="3" width="13" height="9" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>
+            </div>
+            <div class="info-body">
+              <div class="info-key">Enterprise Email</div>
+              <div class="info-val"><a href="mailto:enquiry@c-m.hk">enquiry@c-m.hk</a></div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M7.5 1L7.5 8M7.5 8L4.5 5M7.5 8L10.5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 11v1a1 1 0 001 1h9a1 1 0 001-1v-1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            </div>
+            <div class="info-body">
+              <div class="info-key">Registered Address</div>
+              <div class="info-val">Room 05, 5/F, Tower 1, Nanyang Centre<br>75 Mody Road, Tsim Sha Tsui, Kowloon</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M7.5 4v3.5l2.5 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            </div>
+            <div class="info-body">
+              <div class="info-key">Response Time</div>
+              <div class="info-val">Within 2 business days for qualified entities</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M7.5 1L9.5 5.5H14L10.5 8.5L11.5 13L7.5 10.5L3.5 13L4.5 8.5L1 5.5H5.5L7.5 1Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="info-body">
+              <div class="info-key">Client Type</div>
+              <div class="info-val">Registered corporate entities only &mdash; no retail</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="qual-note">
+          <div class="qual-dot"></div>
+          <div class="qual-text">
+            Corporate registration documentation is required prior to onboarding.<br>
+            We do not provide financial advice, accept retail client funds, or operate as a licensed broker.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+
+      <div class="form-header">
+        <div class="form-header-label">// Enterprise Inquiry Form</div>
+        <h2>Submit Your Requirements</h2>
+      </div>
+
+      <div class="form-steps" id="formSteps">
+        <div class="form-step">
+          <div class="step-num active" id="step1num">1</div>
+          <span class="step-label active" id="step1lbl">Entity Details</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="form-step">
+          <div class="step-num" id="step2num">2</div>
+          <span class="step-label" id="step2lbl">Volume &amp; Requirements</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="form-step">
+          <div class="step-num" id="step3num">3</div>
+          <span class="step-label" id="step3lbl">Confirmation</span>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <form class="inquiry-form" id="inquiryForm" novalidate>
+
+        <!-- STEP 1 -->
+        <div id="step1">
+          <div class="form-row">
+            <div class="form-group no-mb">
+              <label class="form-label" for="firstName">
+                First Name <span class="label-required">*</span>
+              </label>
+              <input class="form-input" type="text" id="firstName" name="firstName" placeholder="First name" autocomplete="given-name" />
+              <span class="field-error" id="firstNameError">Required field</span>
+            </div>
+            <div class="form-group no-mb">
+              <label class="form-label" for="lastName">
+                Last Name <span class="label-required">*</span>
+              </label>
+              <input class="form-input" type="text" id="lastName" name="lastName" placeholder="Last name" autocomplete="family-name" />
+              <span class="field-error" id="lastNameError">Required field</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="corpEmail">
+              Corporate Email <span class="label-required">*</span>
+            </label>
+            <input class="form-input" type="email" id="corpEmail" name="corpEmail" placeholder="name@company.com" autocomplete="email" />
+            <span class="field-error" id="corpEmailError">A valid corporate email address is required</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="companyName">
+              Company Name <span class="label-required">*</span>
+            </label>
+            <input class="form-input" type="text" id="companyName" name="companyName" placeholder="Registered legal entity name" autocomplete="organization" />
+            <span class="field-error" id="companyNameError">Required field</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regNumber">
+              Corporate Registration Number <span class="label-required">*</span>
+            </label>
+            <input class="form-input" type="text" id="regNumber" name="regNumber" placeholder="e.g. BC1234567" />
+            <span class="field-hint">As shown on your certificate of incorporation or equivalent.</span>
+            <span class="field-error" id="regNumberError">Required field</span>
+          </div>
+
+          <button type="button" class="submit-btn" onclick="goToStep2()" style="background:var(--bg-card);color:var(--teal);border:1px solid var(--border-glow);">
+            <span class="btn-label">Continue</span>
+            <svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <!-- STEP 2 -->
+        <div id="step2" style="display:none;">
+          <div class="form-group">
+            <label class="form-label" for="processingVolume">
+              Estimated Monthly Processing Volume <span class="label-required">*</span>
+            </label>
+            <div class="select-wrap">
+              <select class="form-select" id="processingVolume" name="processingVolume">
+                <option value="" disabled selected>Select volume range</option>
+                <option value="under-10m">Under $10M</option>
+                <option value="10m-100m">$10M &ndash; $100M</option>
+                <option value="100m-500m">$100M &ndash; $500M</option>
+                <option value="500m-plus">$500M+</option>
+              </select>
+            </div>
+            <span class="field-error" id="processingVolumeError">Please select a volume range</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="message">
+              Message / Requirements <span class="label-required">*</span>
+            </label>
+            <textarea class="form-textarea" id="message" name="message" placeholder="Describe your infrastructure requirements, platform modules of interest, current setup, and any specific technical considerations..." rows="6"></textarea>
+            <span class="field-error" id="messageError">Please provide your requirements</span>
+          </div>
+
+          <label class="checkbox-group" for="corpConfirm">
+            <input type="checkbox" id="corpConfirm" name="corpConfirm" />
+            <div class="checkbox-custom">
+              <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#00d2b4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <span class="checkbox-label">
+              I confirm that I am submitting this inquiry on behalf of a registered corporate entity and that corporate registration documentation can be provided upon request. I acknowledge that Creation (International) Media Limited does not provide financial advice or services to retail clients.
+            </span>
+          </label>
+          <span class="field-error" id="corpConfirmError" style="display:none;margin-top:-12px;margin-bottom:16px;">You must confirm your entity status to proceed</span>
+
+          <div style="display:flex;gap:12px;">
+            <button type="button" onclick="goToStep1()" style="flex:1;padding:16px;background:var(--bg-card);border:1px solid var(--border);color:var(--text-muted);font-family:var(--display);font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:border-color 0.2s,color 0.2s;" onmouseover="this.style.borderColor='rgba(0,210,180,0.3)';this.style.color='var(--teal)';" onmouseout="this.style.borderColor='rgba(255,255,255,0.07)';this.style.color='var(--text-muted)';">
+              Back
+            </button>
+            <button type="submit" class="submit-btn" id="submitBtn" style="flex:3;">
+              <div class="btn-spinner"></div>
+              <span class="btn-label">Submit Enterprise Inquiry</span>
+              <svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </form>
+
+      <!-- SUCCESS -->
+      <div class="success-screen" id="successScreen">
+        <div class="success-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M5 14l6 6 12-12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="success-label">Inquiry Received</div>
+        <div class="success-title">Thank you for your submission.</div>
+        <p class="success-desc">
+          Our enterprise team will review your inquiry and respond within two business days. Corporate registration documentation may be requested as part of the qualification process.
+        </p>
+        <div class="success-ref" id="successRef">REF: CM-ENQ-000000</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-logo-text">Creation (International) Media Limited</div>
+          <p style="font-size:13px;color:var(--text-dim);font-weight:300;line-height:1.7;">
+            Room 05, 5/F, Tower 1, Nanyang Centre<br>
+            75 Mody Road, Tsim Sha Tsui, Kowloon
+          </p>
+          <div class="footer-compliance">
+            We provide backend technology infrastructure and API routing for<br>
+            registered corporate entities. We do not provide financial advice,<br>
+            accept retail client funds, or operate as a licensed broker.
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="platform.html">Platform</a></li>
+            <li><a href="api.html">API Documentation</a></li>
+            <li><a href="company.html">Company</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-contact">
+          <h4>Contact</h4>
+          <p>
+            Enterprise inquiries only.<br><br>
+            <a href="mailto:enquiry@c-m.hk">enquiry@c-m.hk</a><br><br>
+            Corporate registration documentation<br>
+            required prior to onboarding.
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">&copy; 2025 Creation (International) Media Limited. All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── STEP NAVIGATION ──
+    function setStep(n) {
+      const s1 = document.getElementById('step1');
+      const s2 = document.getElementById('step2');
+      const nums = [
+        document.getElementById('step1num'),
+        document.getElementById('step2num'),
+        document.getElementById('step3num'),
+      ];
+      const lbls = [
+        document.getElementById('step1lbl'),
+        document.getElementById('step2lbl'),
+        document.getElementById('step3lbl'),
+      ];
+
+      s1.style.display = n === 1 ? 'block' : 'none';
+      s2.style.display = n === 2 ? 'block' : 'none';
+
+      nums.forEach((el, i) => {
+        el.className = 'step-num';
+        lbls[i].className = 'step-label';
+        if (i + 1 < n) { el.classList.add('done'); el.innerHTML = '&#10003;'; }
+        else if (i + 1 === n) { el.classList.add('active'); lbls[i].classList.add('active'); el.textContent = i + 1; }
+        else { el.textContent = i + 1; }
+      });
+    }
+
+    function goToStep2() {
+      let valid = true;
+
+      const fields = ['firstName', 'lastName', 'corpEmail', 'companyName', 'regNumber'];
+      fields.forEach(id => {
+        const input = document.getElementById(id);
+        const error = document.getElementById(id + 'Error');
+        const val = input.value.trim();
+        if (!val) {
+          input.classList.add('has-error');
+          error.classList.add('visible');
+          valid = false;
+        } else if (id === 'corpEmail' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+          input.classList.add('has-error');
+          error.classList.add('visible');
+          valid = false;
+        } else {
+          input.classList.remove('has-error');
+          error.classList.remove('visible');
+        }
+      });
+
+      if (!valid) return;
+      setStep(2);
+      window.scrollTo({ top: 68, behavior: 'smooth' });
+    }
+
+    function goToStep1() {
+      setStep(1);
+      window.scrollTo({ top: 68, behavior: 'smooth' });
+    }
+
+    // ── FORM SUBMIT ──
+    document.getElementById('inquiryForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      let valid = true;
+
+      // Volume
+      const vol = document.getElementById('processingVolume');
+      const volErr = document.getElementById('processingVolumeError');
+      if (!vol.value) {
+        vol.classList.add('has-error');
+        volErr.classList.add('visible');
+        valid = false;
+      } else {
+        vol.classList.remove('has-error');
+        volErr.classList.remove('visible');
+      }
+
+      // Message
+      const msg = document.getElementById('message');
+      const msgErr = document.getElementById('messageError');
+      if (!msg.value.trim()) {
+        msg.classList.add('has-error');
+        msgErr.classList.add('visible');
+        valid = false;
+      } else {
+        msg.classList.remove('has-error');
+        msgErr.classList.remove('visible');
+      }
+
+      // Checkbox
+      const chk = document.getElementById('corpConfirm');
+      const chkErr = document.getElementById('corpConfirmError');
+      if (!chk.checked) {
+        chkErr.style.display = 'block';
+        valid = false;
+      } else {
+        chkErr.style.display = 'none';
+      }
+
+      if (!valid) return;
+
+      // Simulate submit
+      const btn = document.getElementById('submitBtn');
+      btn.classList.add('loading');
+      btn.disabled = true;
+
+      setTimeout(() => {
+        // Mark step 3 done
+        const s3num = document.getElementById('step3num');
+        const s3lbl = document.getElementById('step3lbl');
+        s3num.className = 'step-num done';
+        s3num.innerHTML = '&#10003;';
+
+        // Generate reference
+        const ref = 'CM-ENQ-' + String(Math.floor(100000 + Math.random() * 900000));
+        document.getElementById('successRef').textContent = 'REF: ' + ref;
+
+        // Hide form, show success
+        document.getElementById('inquiryForm').style.display = 'none';
+        document.getElementById('successScreen').classList.add('visible');
+        btn.classList.remove('loading');
+        btn.disabled = false;
+      }, 1800);
+    });
+
+    // Real-time clear errors on input
+    document.querySelectorAll('.form-input, .form-select, .form-textarea').forEach(el => {
+      el.addEventListener('input', function() {
+        this.classList.remove('has-error');
+        const errEl = document.getElementById(this.id + 'Error');
+        if (errEl) errEl.classList.remove('visible');
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise Financial Software Development | Creation (International) Media Limited</title>
+  <meta name="description" content="High-performance backend infrastructure, enterprise market data feeds, and B2B liquidity solutions for institutional and corporate clients operating in global financial markets." />
+  <meta name="keywords" content="enterprise market data feeds, financial software development, b2b liquidity solutions, low latency trading servers" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Karla:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-deep:     #07090f;
+      --bg-mid:      #0d1120;
+      --bg-card:     #111827;
+      --border:      rgba(255,255,255,0.07);
+      --border-glow: rgba(0,210,180,0.25);
+      --gold:        #c8a84b;
+      --teal:        #00d2b4;
+      --teal-dim:    rgba(0,210,180,0.08);
+      --text-primary:#eef0f5;
+      --text-muted:  #7a8399;
+      --text-dim:    #4a5268;
+      --mono:        'Share Tech Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: 'Karla', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Grid overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,210,180,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,210,180,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 68px;
+      background: rgba(7,9,15,0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-mark {
+      width: 34px;
+      height: 34px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-mark svg { width: 100%; height: 100%; }
+
+    .nav-logo-text {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .nav-logo-text span {
+      display: block;
+      font-weight: 300;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--teal); }
+
+    /* ── TICKER ── */
+    .ticker-bar {
+      position: fixed;
+      top: 68px; left: 0; right: 0;
+      z-index: 99;
+      height: 30px;
+      background: var(--bg-mid);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .ticker-label {
+      flex-shrink: 0;
+      padding: 0 16px;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      color: var(--teal);
+      border-right: 1px solid var(--border);
+      height: 100%;
+      display: flex;
+      align-items: center;
+      text-transform: uppercase;
+    }
+
+    .ticker-scroll {
+      display: flex;
+      animation: ticker 40s linear infinite;
+      white-space: nowrap;
+    }
+
+    .ticker-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 28px;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+
+    .ticker-item strong {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .ticker-item .up   { color: #22c55e; }
+    .ticker-item .down { color: #ef4444; }
+
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      padding-top: 98px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-left: 9vw;
+      padding-right: 9vw;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .hero-ambient {
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 70vw;
+      height: 70vw;
+      background: radial-gradient(ellipse at center, rgba(0,210,180,0.055) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-ambient-2 {
+      position: absolute;
+      bottom: 0;
+      left: -5%;
+      width: 40vw;
+      height: 40vw;
+      background: radial-gradient(ellipse at center, rgba(200,168,75,0.04) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-eyebrow-line {
+      width: 40px;
+      height: 1px;
+      background: var(--teal);
+    }
+
+    .hero-eyebrow-text {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    h1 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(36px, 6vw, 80px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      max-width: 820px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.35s forwards;
+    }
+
+    h1 .accent {
+      color: var(--teal);
+    }
+
+    .hero-sub {
+      margin-top: 28px;
+      max-width: 560px;
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.75;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.5s forwards;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      margin-top: 44px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.65s forwards;
+    }
+
+    .btn-primary {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--bg-deep);
+      background: var(--teal);
+      padding: 14px 32px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #00ffe8;
+      box-shadow: 0 0 32px rgba(0,210,180,0.35);
+    }
+
+    .btn-secondary {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 14px 32px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      color: var(--teal);
+      border-color: var(--teal);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 64px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+      max-width: 680px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.8s forwards;
+    }
+
+    .stat-item {}
+
+    .stat-value {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .stat-value span {
+      color: var(--teal);
+    }
+
+    .stat-label {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    /* ── SECTION WRAPPER ── */
+    section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    .section-header {
+      margin-bottom: 56px;
+    }
+
+    .section-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--teal);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--teal);
+    }
+
+    .section-eyebrow-text {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    h2 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(24px, 3.5vw, 42px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+
+    .section-desc {
+      margin-top: 16px;
+      max-width: 600px;
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--text-muted);
+    }
+
+    /* ── SECTION 1: DATA FEEDS ── */
+    .section-feeds {
+      padding: 120px 0;
+      background: var(--bg-deep);
+    }
+
+    .feeds-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .feed-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+
+    .feed-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--teal), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .feed-card:hover { border-color: var(--border-glow); }
+    .feed-card:hover::before { opacity: 1; }
+
+    .feed-card.wide {
+      grid-column: span 2;
+    }
+
+    .feed-icon {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      color: var(--teal);
+    }
+
+    .feed-card h3 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .feed-card p {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    .feed-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+    }
+
+    /* latency monitor inside wide card */
+    .latency-monitor {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .lm-item {
+      background: var(--bg-mid);
+      padding: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .lm-label {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .lm-value {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--teal);
+      margin-top: 6px;
+    }
+
+    .lm-unit {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    /* ── SECTION 2: SERVER ARCHITECTURE ── */
+    .section-arch {
+      padding: 120px 0;
+      background: var(--bg-mid);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .arch-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .arch-prose h2 {
+      margin-bottom: 28px;
+    }
+
+    .arch-prose p {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+
+    .arch-feature-list {
+      list-style: none;
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .arch-feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    .arch-feature-list li::before {
+      content: '';
+      flex-shrink: 0;
+      margin-top: 8px;
+      width: 16px;
+      height: 1px;
+      background: var(--teal);
+    }
+
+    .arch-visual {
+      position: relative;
+    }
+
+    .node-diagram {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 32px;
+    }
+
+    .node-diagram-title {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 24px;
+    }
+
+    .node-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .node-box {
+      background: var(--bg-mid);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      flex: 1;
+      text-align: center;
+    }
+
+    .node-connector {
+      width: 20px;
+      height: 1px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    .node-box.primary {
+      border-color: rgba(0,210,180,0.3);
+      color: var(--teal);
+    }
+
+    .node-box.gold {
+      border-color: rgba(200,168,75,0.3);
+      color: var(--gold);
+    }
+
+    .sla-block {
+      margin-top: 24px;
+      padding: 20px;
+      background: var(--teal-dim);
+      border: 1px solid var(--border-glow);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .sla-number {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .sla-desc {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* uptime bar */
+    .uptime-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 20px;
+    }
+
+    .uptime-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .uptime-bar-track {
+      height: 4px;
+      background: var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .uptime-bar-fill {
+      position: absolute;
+      top: 0; left: 0; bottom: 0;
+      background: var(--teal);
+      animation: barFill 1.5s ease-out forwards;
+    }
+
+    @keyframes barFill {
+      from { width: 0; }
+    }
+
+    /* ── CLOSING B2B ── */
+    .section-b2b {
+      padding: 100px 0;
+      background: var(--bg-deep);
+    }
+
+    .b2b-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 48px;
+      text-align: center;
+    }
+
+    .b2b-inner h2 {
+      margin-bottom: 24px;
+    }
+
+    .b2b-inner p {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      line-height: 1.8;
+    }
+
+    .compliance-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 32px;
+      padding: 14px 24px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    .compliance-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--teal);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--teal);
+      flex-shrink: 0;
+    }
+
+    .compliance-text {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-align: left;
+      line-height: 1.6;
+    }
+
+    .b2b-cta {
+      margin-top: 40px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg-mid);
+      border-top: 1px solid var(--border);
+      padding: 60px 48px 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-brand {}
+
+    .footer-logo-text {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .footer-compliance {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      line-height: 1.8;
+      margin-top: 16px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      font-size: 13px;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+      font-weight: 300;
+    }
+
+    .footer-col ul li a:hover { color: var(--teal); }
+
+    .footer-contact p {
+      font-size: 13px;
+      color: var(--text-dim);
+      font-weight: 300;
+      line-height: 1.75;
+    }
+
+    .footer-contact a {
+      color: var(--teal);
+      text-decoration: none;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 28px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-legal a {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-legal a:hover { color: var(--teal); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark">
+        <svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="32" height="32" stroke="rgba(0,210,180,0.4)" stroke-width="1"/>
+          <path d="M7 27 L17 7 L27 27" stroke="#00d2b4" stroke-width="1.5" fill="none"/>
+          <path d="M10 22 L24 22" stroke="#c8a84b" stroke-width="1" opacity="0.7"/>
+          <circle cx="17" cy="7" r="2" fill="#00d2b4"/>
+        </svg>
+      </div>
+      <div class="nav-logo-text">
+        Creation Media
+        <span>International Limited</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="platform.html">Platform</a></li>
+      <li><a href="api.html">API Documentation</a></li>
+      <li><a href="company.html">Company</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- TICKER -->
+  <div class="ticker-bar" aria-hidden="true">
+    <span class="ticker-label">Live</span>
+    <div class="ticker-scroll">
+      <span class="ticker-item"><strong>LD4</strong> LATENCY <span class="up">0.31ms</span></span>
+      <span class="ticker-item"><strong>NY4</strong> LATENCY <span class="up">0.28ms</span></span>
+      <span class="ticker-item"><strong>TYO</strong> LATENCY <span class="up">0.44ms</span></span>
+      <span class="ticker-item"><strong>UPTIME</strong> <span class="up">99.99%</span></span>
+      <span class="ticker-item"><strong>FIX 4.4</strong> STATUS <span class="up">OPERATIONAL</span></span>
+      <span class="ticker-item"><strong>WS STREAM</strong> <span class="up">ACTIVE</span></span>
+      <span class="ticker-item"><strong>API</strong> STATUS <span class="up">ALL SYSTEMS GO</span></span>
+      <span class="ticker-item"><strong>LD4</strong> LATENCY <span class="up">0.31ms</span></span>
+      <span class="ticker-item"><strong>NY4</strong> LATENCY <span class="up">0.28ms</span></span>
+      <span class="ticker-item"><strong>TYO</strong> LATENCY <span class="up">0.44ms</span></span>
+      <span class="ticker-item"><strong>UPTIME</strong> <span class="up">99.99%</span></span>
+      <span class="ticker-item"><strong>FIX 4.4</strong> STATUS <span class="up">OPERATIONAL</span></span>
+      <span class="ticker-item"><strong>WS STREAM</strong> <span class="up">ACTIVE</span></span>
+      <span class="ticker-item"><strong>API</strong> STATUS <span class="up">ALL SYSTEMS GO</span></span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-ambient"></div>
+    <div class="hero-ambient-2"></div>
+
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="hero-eyebrow-text">Enterprise Infrastructure / B2B Only</span>
+    </div>
+
+    <h1>High-Performance Infrastructure<br>for <span class="accent">Global Markets</span></h1>
+
+    <p class="hero-sub">
+      Creation (International) Media Limited delivers backend technology infrastructure and API routing to institutional and corporate clients operating across global financial markets. We are a B2B provider. We do not serve retail clients or provide financial advice.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="contact.html" class="btn-primary">
+        Request a Demo
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="api.html" class="btn-secondary">
+        API Documentation
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-value">0.3<span>ms</span></div>
+        <div class="stat-label">Avg. Execution Latency</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">99.99<span>%</span></div>
+        <div class="stat-label">Uptime SLA</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">3<span>+</span></div>
+        <div class="stat-label">Co-location Hubs</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">24<span>/7</span></div>
+        <div class="stat-label">Infrastructure Support</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: MARKET DATA FEEDS & EXECUTION -->
+  <section class="section-feeds">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">
+          <div class="section-eyebrow-dot"></div>
+          <span class="section-eyebrow-text">Core Services</span>
+        </div>
+        <h2>Enterprise Market Data Feeds &amp; Execution</h2>
+        <p class="section-desc">
+          We deliver consolidated real-time pricing, sub-millisecond data streaming, and institutional execution backbone across multiple asset classes to qualified corporate entities.
+        </p>
+      </div>
+
+      <div class="feeds-grid">
+        <div class="feed-card reveal">
+          <div class="feed-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M2 14l4-4 3 3 5-7 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Real-Time Consolidated Pricing</h3>
+          <p>
+            Our enterprise market data feeds aggregate consolidated tick data across equities, FX, commodities, and derivatives. Pricing feeds are normalised into a single schema and delivered via WebSocket or FIX protocol with configurable depth-of-book parameters.
+          </p>
+          <div class="feed-tags">
+            <span class="tag">WebSocket</span>
+            <span class="tag">FIX 4.4 / 5.0</span>
+            <span class="tag">Multi-asset</span>
+          </div>
+        </div>
+
+        <div class="feed-card reveal">
+          <div class="feed-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="6" height="6" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="3" width="6" height="6" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="11" width="6" height="6" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="11" width="6" height="6" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+          <h3>Execution Backbone &amp; Order Routing</h3>
+          <p>
+            Our institutional trade routing layer connects corporate client systems to liquidity providers through a fault-tolerant, multi-path execution backbone. Order flow is processed through our matching engine infrastructure with full audit logging and counterparty verification.
+          </p>
+          <div class="feed-tags">
+            <span class="tag">Smart Order Routing</span>
+            <span class="tag">Audit Logging</span>
+            <span class="tag">B2B Liquidity</span>
+          </div>
+        </div>
+
+        <div class="feed-card wide reveal">
+          <div class="feed-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M10 6v4l3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Sub-Millisecond Data Delivery Across Asset Classes</h3>
+          <p>
+            Financial software development for global markets demands infrastructure that can sustain high-throughput data delivery without degradation under load. Our low latency trading servers handle burst volumes across FX spot, CFD instruments, crypto perpetuals, and index derivatives. All feeds are timestamped at the source with nanosecond precision and delivered across our co-located infrastructure network.
+          </p>
+          <div class="latency-monitor">
+            <div class="lm-item">
+              <div class="lm-label">FX Spot Latency</div>
+              <div class="lm-value">0.28<span class="lm-unit">ms</span></div>
+            </div>
+            <div class="lm-item">
+              <div class="lm-label">CFD Latency</div>
+              <div class="lm-value">0.31<span class="lm-unit">ms</span></div>
+            </div>
+            <div class="lm-item">
+              <div class="lm-label">Crypto Latency</div>
+              <div class="lm-value">0.44<span class="lm-unit">ms</span></div>
+            </div>
+            <div class="lm-item">
+              <div class="lm-label">Tick Throughput</div>
+              <div class="lm-value">2.4<span class="lm-unit">M/s</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SERVER ARCHITECTURE -->
+  <section class="section-arch">
+    <div class="section-inner">
+      <div class="arch-layout">
+        <div class="arch-prose reveal">
+          <div class="section-eyebrow" style="margin-bottom:16px">
+            <div class="section-eyebrow-dot"></div>
+            <span class="section-eyebrow-text">Infrastructure</span>
+          </div>
+          <h2>Secure Server Architecture</h2>
+          <p>
+            Our server architecture is engineered for institutional-grade reliability. Primary compute clusters are co-located at Equinix LD4 in Slough, NY4 in Secaucus, and our Tokyo-based cluster within the TY3 facility. All deployment nodes operate in active-active configuration with automated failover and sub-second recovery.
+          </p>
+          <p>
+            Infrastructure is provisioned in isolated network segments per corporate client entity, with dedicated VLAN partitioning, encrypted inter-node communication, and hardware-level access controls. Every layer of the stack is subject to continuous monitoring, with anomaly detection integrated into our operations pipeline.
+          </p>
+          <p>
+            For corporate clients running brokerage operations, white label trading platforms, or custom matching engine infrastructure, we provide dedicated server hosting environments with guaranteed compute allocation and no resource contention.
+          </p>
+          <ul class="arch-feature-list">
+            <li>Multi-region deployment across LD4, NY4, and Tokyo co-location facilities</li>
+            <li>99.99% uptime SLA with contractual service credits</li>
+            <li>Active-active failover with automated sub-second recovery</li>
+            <li>Dedicated VLAN segmentation per corporate client entity</li>
+            <li>Continuous infrastructure monitoring with anomaly alerting</li>
+            <li>Encrypted inter-node communication and hardware access controls</li>
+          </ul>
+        </div>
+
+        <div class="arch-visual reveal">
+          <div class="node-diagram">
+            <div class="node-diagram-title">Network Topology Overview</div>
+
+            <div class="node-row">
+              <div class="node-box primary">CLIENT ENTITY</div>
+            </div>
+            <div style="text-align:center;padding:4px 0;color:var(--text-dim);font-family:var(--mono);font-size:10px;">| Encrypted Channel |</div>
+
+            <div class="node-row">
+              <div class="node-box primary">API GATEWAY</div>
+              <div class="node-connector"></div>
+              <div class="node-box">AUTH LAYER</div>
+            </div>
+            <div style="text-align:center;padding:4px 0;color:var(--text-dim);font-family:var(--mono);font-size:10px;">| Load Balanced |</div>
+
+            <div class="node-row" style="gap:8px;">
+              <div class="node-box">LD4</div>
+              <div class="node-box">NY4</div>
+              <div class="node-box gold">TYO</div>
+            </div>
+            <div style="text-align:center;padding:4px 0;color:var(--text-dim);font-family:var(--mono);font-size:10px;">| Liquidity Routing |</div>
+
+            <div class="node-row">
+              <div class="node-box primary">EXECUTION ENGINE</div>
+            </div>
+
+            <div class="sla-block">
+              <div class="sla-number">99.99%</div>
+              <div class="sla-desc">Uptime SLA<br>Contractual Guarantee<br>All Production Environments</div>
+            </div>
+
+            <div class="uptime-row" style="margin-top:16px;">
+              <div class="uptime-label"><span>LD4 Cluster</span><span>100%</span></div>
+              <div class="uptime-bar-track"><div class="uptime-bar-fill" style="width:100%"></div></div>
+            </div>
+            <div class="uptime-row">
+              <div class="uptime-label"><span>NY4 Cluster</span><span>99.99%</span></div>
+              <div class="uptime-bar-track"><div class="uptime-bar-fill" style="width:99.99%"></div></div>
+            </div>
+            <div class="uptime-row">
+              <div class="uptime-label"><span>Tokyo Cluster</span><span>99.97%</span></div>
+              <div class="uptime-bar-track"><div class="uptime-bar-fill" style="width:99.97%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING B2B -->
+  <section class="section-b2b">
+    <div class="b2b-inner">
+      <div class="section-eyebrow" style="justify-content:center;margin-bottom:16px" class="reveal">
+        <div class="section-eyebrow-dot"></div>
+        <span class="section-eyebrow-text">Corporate Clients Only</span>
+      </div>
+      <h2 class="reveal">Built Exclusively for Registered Corporate Entities</h2>
+      <p class="reveal">
+        All services offered by Creation (International) Media Limited are delivered on a strictly business-to-business basis. We work with regulated and registered corporate entities including licensed brokerages, institutional trading firms, and financial technology operators.
+      </p>
+      <p class="reveal">
+        We do not accept retail client funds, provide investment advice, or operate as a licensed broker or dealer. Our infrastructure underpins the back-office systems, execution routing, and data delivery requirements of institutional market participants. Prospective clients are required to provide corporate registration documentation prior to onboarding.
+      </p>
+
+      <div class="compliance-badge reveal">
+        <div class="compliance-dot"></div>
+        <div class="compliance-text">
+          We provide backend technology infrastructure and API routing for registered corporate entities.<br>
+          We do not provide financial advice, accept retail client funds, or operate as a licensed broker.
+        </div>
+      </div>
+
+      <div class="b2b-cta reveal">
+        <a href="contact.html" class="btn-primary">Submit an Enterprise Inquiry</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo-text">Creation (International) Media Limited</div>
+          <p style="font-size:13px;color:var(--text-dim);font-weight:300;line-height:1.7;">
+            Room 05, 5/F, Tower 1, Nanyang Centre<br>
+            75 Mody Road, Tsim Sha Tsui, Kowloon
+          </p>
+          <p class="footer-compliance">
+            We provide backend technology infrastructure and API routing for<br>
+            registered corporate entities. We do not provide financial advice,<br>
+            accept retail client funds, or operate as a licensed broker.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="platform.html">Platform</a></li>
+            <li><a href="api.html">API Documentation</a></li>
+            <li><a href="company.html">Company</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-contact">
+          <h4>Contact</h4>
+          <p>
+            Enterprise inquiries only.<br><br>
+            <a href="mailto:enquiry@c-m.hk">enquiry@c-m.hk</a><br><br>
+            Corporate registration documentation<br>
+            required prior to onboarding.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-copy">&copy; 2025 Creation (International) Media Limited. All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
